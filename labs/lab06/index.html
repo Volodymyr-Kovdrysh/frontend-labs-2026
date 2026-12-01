@@ -1,0 +1,1451 @@
+
+<!DOCTYPE html>
+
+
+<html lang="uk" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6. Лабораторна робота №6. Система інтерфейсу та якість взаємодії &#8212; Web-програмування: лабораторні роботи</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=0a3c33aa"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'labs/lab06/index';</script>
+    <link rel="index" title="Індекс" href="../../genindex.html" />
+    <link rel="search" title="Пошук" href="../../search.html" />
+    <link rel="next" title="7. Лабораторна робота №7. Автентифікація та контроль доступу" href="../lab07/index.html" />
+    <link rel="prev" title="5. Лабораторна робота №5. Асинхронні дані та GAS API" href="../lab05/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="uk"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Web-програмування: лабораторні роботи</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Пошук" aria-label="Пошук" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Пошук</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lab01/index.html">1. Лабораторна робота №1. Компонентна модель «Світлофора»</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab02/index.html">2. Лабораторна робота №2. Стан, події та похідний інтерфейс</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab03/index.html">3. Лабораторна робота №3. Поведінка в часі, ефекти та анімація</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab04/index.html">4. Лабораторна робота №4. Маршрутизація та спільний стан застосунку</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab05/index.html">5. Лабораторна робота №5. Асинхронні дані та GAS API</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">6. Лабораторна робота №6. Система інтерфейсу та якість взаємодії</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab07/index.html">7. Лабораторна робота №7. Автентифікація та контроль доступу</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assessment/index.html">8. Залікова робота: «Сторінка “Світлофор F1”»</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Завантажте цю сторінку">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/labs/lab06/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Завантажити вихідний файл"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Друк у форматі PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Повноекранний режим"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Пошук" aria-label="Пошук" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Лабораторна робота №6. Система інтерфейсу та якість взаємодії</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Зміст </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">6.1. Мета роботи</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">6.2. Результати навчання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">6.3. Передумови та початковий стан проєкту</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">6.4. Теоретичний мінімум</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">6.4.1. Система інтерфейсу — це правила, а не «зробити красивіше»</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tailwind-css-daisyui">6.4.2. Tailwind CSS і DaisyUI мають різні ролі</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vite-css-css-first">6.4.3. Актуальне налаштування Vite використовує підхід «спочатку CSS» (CSS-first)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">6.4.4. Бібліотека інтерфейсу не повинна приховувати стан предметної області</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">6.4.5. Стан представлення не дорівнює стану предметної області</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">6.4.6. Недоступний стан — це і поведінка, і пояснення</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">6.4.7. Колір не повинен бути єдиним носієм значення</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tailwind">6.4.8. Назви класів Tailwind мають бути статично видимі</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">6.4.9. Адаптивний дизайн починається з вузької області перегляду</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#react">6.4.10. Повторно використовуваний візуальний шаблон не завжди означає новий React-компонент</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6.4.11. Доступність — це частина якості взаємодії</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">6.4.12. Анімація повідомляє про зміну стану</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">6.5. Постановка задачі</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">6.6. Виконання</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cp5">6.6.1. Крок 1. Зафіксуйте початковий стан CP5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">6.6.2. Крок 2. Встановіть Tailwind CSS і DaisyUI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tailwind-vite">6.6.3. Крок 3. Додайте плагін Tailwind до наявної конфігурації Vite</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tailwind-daisyui">6.6.4. Крок 4. Підключіть Tailwind і DaisyUI у головному файлі стилів</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#css">6.6.5. Крок 5. Приберіть CSS-конфлікти, але не видаляйте предметно-специфічні стилі механічно</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">6.6.6. Крок 6. Сформуйте спільні візуальні правила</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">6.6.7. Крок 7. Уніфікуйте оболонку застосунку й навігацію</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">6.6.7.1. Перевірка 1</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">6.6.8. Крок 8. Побудуйте адаптивний макет сторінки світлофора</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">6.6.9. Крок 9. Уніфікуйте ключові дії</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">6.6.9.1. Перевірка 2</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">6.6.10. Крок 10. Уніфікуйте повідомлення про стан запиту</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">6.6.11. Крок 11. Зробіть активний сигнал зрозумілим не лише кольором</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stats">6.6.12. Крок 12. Оформіть <code class="docutils literal notranslate"><span class="pre">/stats</span></code> як адаптивне відображення даних</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">6.6.13. Крок 13. Перевірте підписи, фокус і семантику стану</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">6.6.14. Крок 14. Перевірте вузьку й широку область перегляду</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cp1cp5">6.6.15. Крок 15. Проведіть регресійну перевірку CP1–CP5</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">6.7. Контрольні точки виконання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">6.8. Самоперевірка</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">6.9. Критерії приймання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">6.10. Додаткове завдання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">6.11. Поза основним обсягом ЛР6</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">6.12. Результат</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="o6">
+<span id="lab-06"></span><h1><span class="section-number">6. </span>Лабораторна робота №6. Система інтерфейсу та якість взаємодії<a class="headerlink" href="#o6" title="Link to this heading">#</a></h1>
+<p><strong>Контрольна точка:</strong> CP6</p>
+<section id="id1">
+<h2><span class="section-number">6.1. </span>Мета роботи<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Навчитися перетворювати вже функціональний React-застосунок на послідовну
+систему інтерфейсу: відокремлювати відповідальність за представлення від стану предметної області,
+використовувати спільну систему візуальних правил, явно представляти стани взаємодії,
+будувати адаптивний макет і застосовувати базові практики доступності.</p>
+<p>У цій роботі ми <strong>не додаємо нову бізнес-функціональність</strong> до «Світлофора».
+Маршрутизація, спільний стан, автоматичний цикл і збереження даних у GAS уже існують у
+CP5. Новою темою є якість представлення та взаємодії.</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">6.2. </span>Результати навчання<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>Після виконання роботи ви повинні вміти:</p>
+<ul class="simple">
+<li><p>пояснити різницю між системою інтерфейсу і випадковим набором стилів;</p></li>
+<li><p>розподілити відповідальність між Tailwind CSS і DaisyUI;</p></li>
+<li><p>підключити Tailwind CSS до Vite через <code class="docutils literal notranslate"><span class="pre">&#64;tailwindcss/vite</span></code>;</p></li>
+<li><p>підключити DaisyUI як плагін Tailwind через CSS;</p></li>
+<li><p>використовувати службові класи для компонування, відступів й адаптивності та класи компонентів
+для повторюваних шаблонів інтерфейсу;</p></li>
+<li><p>створити послідовні візуальні шаблони для навігації, дій і повідомлень про стан інтерфейсу;</p></li>
+<li><p>показувати <code class="docutils literal notranslate"><span class="pre">loading</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code> і <code class="docutils literal notranslate"><span class="pre">disabled</span></code> як зрозумілі стани інтерфейсу;</p></li>
+<li><p>робити основні сторінки придатними для вузької та широкої області перегляду (viewport);</p></li>
+<li><p>використовувати нативний HTML-атрибут <code class="docutils literal notranslate"><span class="pre">disabled</span></code>, підписи, текст стану та базові ARIA
+атрибути там, де вони потрібні;</p></li>
+<li><p>не покладатися лише на колір для передачі критичного стану;</p></li>
+<li><p>зберігати стан предметної області та бізнес-правила поза компонентами бібліотеки інтерфейсу;</p></li>
+<li><p>перевіряти, що візуальний рефакторинг не ламає можливості CP1–CP5.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2><span class="section-number">6.3. </span>Передумови та початковий стан проєкту<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>Початкова точка цієї роботи — <strong>CP5</strong> після ЛР5:</p>
+<ul class="simple">
+<li><p>застосунок є SPA з кількома маршрутами;</p></li>
+<li><p>працюють маршрути <code class="docutils literal notranslate"><span class="pre">/</span></code>, <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code>, <code class="docutils literal notranslate"><span class="pre">/stats</span></code> і маршрут для невідомої адреси;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code> володіє спільним станом застосунку в пам’яті;</p></li>
+<li><p>автоматичний/ручний режим і очищення таймера з ЛР3 працюють;</p></li>
+<li><p>GAS Web App надає обмежений контракт читання/оновлення;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trafficLightsApi.js</span></code> ізолює прямий обмін даними від представлення;</p></li>
+<li><p>початкове завантаження із сервера має <code class="docutils literal notranslate"><span class="pre">loading</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>;</p></li>
+<li><p>явне збереження має стани очікування, підтвердження та помилки;</p></li>
+<li><p>збережений на сервері сигнал переживає перезавантаження браузера;</p></li>
+<li><p>представлення ще може бути непослідовним, локально оформленим або складеним із
+різних CSS-рішень попередніх робіт.</p></li>
+</ul>
+<p>Новий React-проєкт <strong>не створюйте</strong>. Продовжуйте той самий наскрізний проєкт
+«Світлофор».</p>
+<div class="admonition important">
+<p class="admonition-title">Важливо</p>
+<p>Головна тема ЛР6 — <strong>послідовність інтерфейсу + якість взаємодії</strong>.</p>
+<p>Tailwind CSS і DaisyUI не повинні ставати новими власниками стану застосунку.
+Вони описують вигляд і стани представлення, але не вирішують, який сигнал
+активний, чи працює таймер, що зберігається в GAS або коли дозволена дія предметної області.</p>
+</div>
+</section>
+<section id="id4">
+<h2><span class="section-number">6.4. </span>Теоретичний мінімум<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id5">
+<h3><span class="section-number">6.4.1. </span>Система інтерфейсу — це правила, а не «зробити красивіше»<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>Якщо кожен компонент стилізується незалежно, поступово з’являються різні:</p>
+<ul class="simple">
+<li><p>відступи;</p></li>
+<li><p>розміри кнопок;</p></li>
+<li><p>способи показу помилки;</p></li>
+<li><p>кольори однакових дій;</p></li>
+<li><p>радіуси заокруглення;</p></li>
+<li><p>правила адаптивного компонування;</p></li>
+<li><p>способи показу недоступного стану.</p></li>
+</ul>
+<p>Навіть якщо кожен окремий фрагмент виглядає прийнятно, застосунок перестає бути
+послідовним.</p>
+<p>система інтерфейсу задає невеликий набір повторюваних рішень:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>оболонка застосунку
+шаблон навігації
+контейнер вмісту
+шаблон картки / секції
+основна дія
+другорядна дія
+дія зупинки / помилки
+повідомлення під час завантаження
+повідомлення про помилку
+підтвердження успішної дії
+недоступність + пояснення
+адаптивні відступи/компонування
+</pre></div>
+</div>
+<p>Після цього новий екран не винаходить систему представлення заново.</p>
+</section>
+<section id="tailwind-css-daisyui">
+<h3><span class="section-number">6.4.2. </span>Tailwind CSS і DaisyUI мають різні ролі<a class="headerlink" href="#tailwind-css-daisyui" title="Link to this heading">#</a></h3>
+<p>У базовій ЛР6 використовуємо обидва інструменти, але не як дублікати.</p>
+<p><strong>Tailwind CSS</strong> зручно використовувати для:</p>
+<ul class="simple">
+<li><p>компонування;</p></li>
+<li><p>відступів;</p></li>
+<li><p>обмежень ширини/висоти;</p></li>
+<li><p>сітку/flex;</p></li>
+<li><p>адаптивні контрольні точки;</p></li>
+<li><p>налаштувань типографіки;</p></li>
+<li><p>невеликих комбінацій службових класів, залежних від стану.</p></li>
+</ul>
+<p><strong>DaisyUI</strong> дає готовий семантичний словник для повторюваних шаблонів інтерфейсу:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">btn</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">navbar</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">card</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">alert</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">badge</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loading</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stats</span></code>;</p></li>
+<li><p>кольорів <code class="docutils literal notranslate"><span class="pre">base</span></code>, <code class="docutils literal notranslate"><span class="pre">primary</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code>, узгоджених із темою.</p></li>
+</ul>
+<p>Тобто типовий елемент може одночасно мати класи компонентів DaisyUI і службові класи Tailwind
+для компонування:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">section</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card bg-base-100 shadow-sm"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card-body gap-4"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">h2</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card-title"</span><span class="p">&gt;</span><span class="nx">Керування</span><span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"flex flex-wrap gap-2"</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-primary"</span><span class="p">&gt;</span><span class="nx">Запустити</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-outline"</span><span class="p">&gt;</span><span class="nx">Зберегти</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Це не конкуренція двох систем: DaisyUI задає словник компонентів, а Tailwind
+допомагає компонувати сторінку.</p>
+</section>
+<section id="vite-css-css-first">
+<h3><span class="section-number">6.4.3. </span>Актуальне налаштування Vite використовує підхід «спочатку CSS» (CSS-first)<a class="headerlink" href="#vite-css-css-first" title="Link to this heading">#</a></h3>
+<p>У цій лабораторній не використовуйте старі інструкції, де Tailwind обов’язково
+починається зі створення <code class="docutils literal notranslate"><span class="pre">tailwind.config.js</span></code> і ручного масиву <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p>
+<p>Для базового налаштування у наявному проєкті Vite + React достатньо:</p>
+<ol class="arabic simple">
+<li><p>встановити <code class="docutils literal notranslate"><span class="pre">tailwindcss</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;tailwindcss/vite</span></code>, <code class="docutils literal notranslate"><span class="pre">daisyui</span></code>;</p></li>
+<li><p>додати <code class="docutils literal notranslate"><span class="pre">tailwindcss()</span></code> до наявних плагінів Vite;</p></li>
+<li><p>у головному файлі стилів підключити:</p></li>
+</ol>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="p">@</span><span class="k">import</span><span class="w"> </span><span class="s2">"tailwindcss"</span><span class="p">;</span>
+<span class="p">@</span><span class="k">plugin</span><span class="w"> </span><span class="s2">"daisyui"</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Окрема власна конфігурація Tailwind або власна тема DaisyUI у базовому CP6 не потрібні.</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">6.4.4. </span>Бібліотека інтерфейсу не повинна приховувати стан предметної області<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>Неправильний напрям:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>btn-success =&gt; тому сигнал = green
+btn-error   =&gt; тому таймер треба зупинити
+</pre></div>
+</div>
+<p>Правильний напрям:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>стан предметної області/застосунку
+        ↓
+рішення щодо представлення
+        ↓
+класи Tailwind/DaisyUI
+</pre></div>
+</div>
+<p>Наприклад:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">button</span>
+<span class="w">  </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-primary"</span>
+<span class="w">  </span><span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">isAutomatic</span><span class="p">}</span>
+<span class="w">  </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">startAutomatic</span><span class="p">}</span>
+<span class="p">&gt;</span>
+<span class="w">  </span><span class="nx">Запустити</span><span class="w"> </span><span class="nx">автоматичний</span><span class="w"> </span><span class="nx">режим</span>
+<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Причина <code class="docutils literal notranslate"><span class="pre">disabled</span></code> визначається станом застосунку <code class="docutils literal notranslate"><span class="pre">isAutomatic</span></code>. DaisyUI лише
+оформлює нативний недоступний елемент керування.</p>
+</section>
+<section id="id7">
+<h3><span class="section-number">6.4.5. </span>Стан представлення не дорівнює стану предметної області<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>У CP5 вже були стани запиту. У ЛР6 вони отримують послідовне представлення.</p>
+<p>Наприклад:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>loadState = loading  → індикатор виконання + текст «Завантажуємо…»
+loadState = error    → повідомлення + «Повторити»
+saveState = loading  → «Зберегти» недоступна + підпис «Збереження…»
+saveState = success  → повідомлення про підтвердження
+</pre></div>
+</div>
+<p>Але компонент інтерфейсу не повинен сам вирішувати, коли запит успішний.
+Він лише відображає факт, який уже є у стані застосунку.</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">6.4.6. </span>Недоступний стан — це і поведінка, і пояснення<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>Кнопка може виглядати сірою, але користувач повинен розуміти <strong>чому</strong> вона
+недоступна.</p>
+<p>Для справжнього <code class="docutils literal notranslate"><span class="pre">&lt;button&gt;</span></code> використовуйте нативний HTML-атрибут <code class="docutils literal notranslate"><span class="pre">disabled</span></code>:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">button</span>
+<span class="w">  </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-primary"</span>
+<span class="w">  </span><span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">saveState</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"loading"</span><span class="p">}</span>
+<span class="p">&gt;</span>
+<span class="w">  </span><span class="p">{</span><span class="nx">saveState</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"loading"</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"Збереження…"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"Зберегти поточний сигнал"</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Якщо причина неочевидна, додайте текст:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">p</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"text-sm text-base-content/70"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nx">Збереження</span><span class="w"> </span><span class="nx">тимчасово</span><span class="w"> </span><span class="nx">недоступне</span><span class="p">,</span><span class="w"> </span><span class="nx">поки</span><span class="w"> </span><span class="nx">попередній</span><span class="w"> </span><span class="nx">запит</span><span class="w"> </span><span class="nx">не</span><span class="w"> </span><span class="nx">завершено</span><span class="p">.</span>
+<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Отже недоступний стан не передається лише прозорістю або кольором.</p>
+</section>
+<section id="id9">
+<h3><span class="section-number">6.4.7. </span>Колір не повинен бути єдиним носієм значення<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>Для світлофора колір є частиною візуалізації предметної області, тому red/yellow/green
+залишаються доречними. Але критичний стан повинен мати ще один канал.</p>
+<p>Наприклад:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"flex items-center gap-3"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"size-6 rounded-full bg-green-500"</span><span class="w"> </span><span class="na">aria-hidden</span><span class="o">=</span><span class="s">"true"</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"font-medium"</span><span class="p">&gt;</span><span class="nx">Зелений</span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"badge badge-success"</span><span class="p">&gt;</span><span class="nx">Активний</span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Користувач бачить не тільки зелене коло, а й текст «Зелений» / «Активний».</p>
+<p>Аналогічно:</p>
+<ul class="simple">
+<li><p>помилка → не тільки червоне тло, а текст помилки;</p></li>
+<li><p>успіх → не тільки зелений акцент, а текст підтвердження;</p></li>
+<li><p>автоматичний режим → не тільки колір кнопки, а підпис <code class="docutils literal notranslate"><span class="pre">Автоматичний</span> <span class="pre">режим:</span> <span class="pre">працює</span></code>;</p></li>
+<li><p>недоступна дія → пояснення, якщо причина неочевидна.</p></li>
+</ul>
+</section>
+<section id="tailwind">
+<h3><span class="section-number">6.4.8. </span>Назви класів Tailwind мають бути статично видимі<a class="headerlink" href="#tailwind" title="Link to this heading">#</a></h3>
+<p>Tailwind сканує вихідний код і шукає назви класів як текст. Тому не конструюйте назви
+службових класів частинами:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="c1">// Не робіть так</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`bg-</span><span class="si">${</span><span class="nx">color</span><span class="si">}</span><span class="sb">-500`</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Замість цього зіставляйте значення предметної області з <strong>повними рядками класів</strong>:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">lightStyles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">red</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">active</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-red-500 shadow-lg shadow-red-500/40"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inactive</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-red-950/30"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">yellow</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">active</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-yellow-400 shadow-lg shadow-yellow-400/40"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inactive</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-yellow-950/30"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">green</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">active</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-green-500 shadow-lg shadow-green-500/40"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inactive</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-green-950/30"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Тут усі назви класів існують у вихідному коді повністю, а контракт компонента <code class="docutils literal notranslate"><span class="pre">color</span></code>
+залишається тим самим.</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">6.4.9. </span>Адаптивний дизайн починається з вузької області перегляду<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>Не робіть макет для настільного екрана, який потім «стискається» до мобільного.</p>
+<p>Зручніше почати з базового макета для вузької області перегляду і додати зміну на контрольній точці:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"grid gap-6 lg:grid-cols-2"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">section</span><span class="p">&gt;...&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">aside</span><span class="p">&gt;...&lt;/</span><span class="nt">aside</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Без <code class="docutils literal notranslate"><span class="pre">lg:</span></code> це одна колонка. На широкій області перегляду стає дві.</p>
+<p>Для статистики шаблон DaisyUI може бути вертикальним на вузькій області перегляду і
+горизонтальним на широкій:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stats stats-vertical lg:stats-horizontal shadow"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Критерій адаптивності ЛР6 — не «підтримати всі телефони у світі», а довести, що
+основні сторінки не розвалюються і залишаються придатними хоча б у двох суттєво різних
+ширинах області перегляду.</p>
+</section>
+<section id="react">
+<h3><span class="section-number">6.4.10. </span>Повторно використовуваний візуальний шаблон не завжди означає новий React-компонент<a class="headerlink" href="#react" title="Link to this heading">#</a></h3>
+<p>Не створюйте компонент лише тому, що два елементи мають однаковий <code class="docutils literal notranslate"><span class="pre">gap-4</span></code>.</p>
+<p>Шаблон можна закріпити різними способами:</p>
+<ol class="arabic simple">
+<li><p>словником компонентів DaisyUI;</p></li>
+<li><p>однаковим набором службових класів;</p></li>
+<li><p>невеликим компонентом-обгорткою, якщо повторюється структура і семантика;</p></li>
+<li><p>окремим компонентом представлення для повідомлень про стан запиту.</p></li>
+</ol>
+<p>Наприклад, <code class="docutils literal notranslate"><span class="pre">AsyncStatus</span></code> має сенс, якщо одна й та сама структура завантаження/помилки
+використовується у кількох місцях. А <code class="docutils literal notranslate"><span class="pre">PageSection</span></code> не обов’язковий, якщо він лише
+маскує один <code class="docutils literal notranslate"><span class="pre">&lt;section</span> <span class="pre">className=&quot;card</span> <span class="pre">...&quot;&gt;</span></code> без додаткової семантики.</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">6.4.11. </span>Доступність — це частина якості взаємодії<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<p>У базовій ЛР6 перевіряємо базові речі:</p>
+<ul class="simple">
+<li><p>інтерактивна дія реалізована <code class="docutils literal notranslate"><span class="pre">&lt;button&gt;</span></code>, а навігація — посиланням/<code class="docutils literal notranslate"><span class="pre">NavLink</span></code>;</p></li>
+<li><p>кнопка має зрозумілий видимий підпис;</p></li>
+<li><p>нативний <code class="docutils literal notranslate"><span class="pre">disabled</span></code> реально блокує недоступну дію;</p></li>
+<li><p>асинхронний стан має текст, а не лише індикатор завантаження;</p></li>
+<li><p>повідомлення про помилку може використовувати <code class="docutils literal notranslate"><span class="pre">role=&quot;alert&quot;</span></code>;</p></li>
+<li><p>некритичний змінний стан може використовувати <code class="docutils literal notranslate"><span class="pre">role=&quot;status&quot;</span></code>;</p></li>
+<li><p>декоративна іконка/індикатор виконання не дублює озвучуваний текст;</p></li>
+<li><p>активний сигнал не визначається лише кольором;</p></li>
+<li><p>фокус клавіатури не приховується власним CSS.</p></li>
+</ul>
+<p>Не потрібно виконувати повний аудит WCAG. Потрібно показати, що система інтерфейсу не
+погіршує базову семантику взаємодії.</p>
+</section>
+<section id="id12">
+<h3><span class="section-number">6.4.12. </span>Анімація повідомляє про зміну стану<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>ЛР3 уже встановила правило: анімація не є єдиним джерелом актуального стану.</p>
+<p>У ЛР6 можна узгодити тривалість переходу, прозорість, тінь або масштаб, але
+послідовність станів лишається:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>стан змінюється
+    ↓
+відтворення визначає активний сигнал
+    ↓
+візуальний перехід повідомляє про зміну
+</pre></div>
+</div>
+<p>Не переносіть таймер або порядок переходів у CSS-анімацію тільки заради красивого
+ефекту.</p>
+</section>
+</section>
+<section id="id13">
+<h2><span class="section-number">6.5. </span>Постановка задачі<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<p>Перетворіть CP5 на CP6 без зміни можливостей предметної області.</p>
+<p>Після завершення:</p>
+<ol class="arabic simple">
+<li><p>Tailwind CSS і DaisyUI реально використовуються у представленні проєкту;</p></li>
+<li><p>застосунок має узгоджену оболонку й навігацію;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> має читабельний адаптивний макет;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/stats</span></code> має читабельний адаптивний макет;</p></li>
+<li><p>ключові дії використовують послідовну систему оформлення кнопок;</p></li>
+<li><p>стани завантаження/помилки/успіху/недоступності мають послідовне представлення в інтерфейсі;</p></li>
+<li><p>активний сигнал світлофора має текстове/семантичне підтвердження, а не лише
+колір;</p></li>
+<li><p>візуальний рефакторинг не змінює відповідальність Router, Context, таймера або GAS;</p></li>
+<li><p>поведінка CP1–CP5 лишається працездатною.</p></li>
+</ol>
+</section>
+<section id="id14">
+<h2><span class="section-number">6.6. </span>Виконання<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<section id="cp5">
+<h3><span class="section-number">6.6.1. </span>Крок 1. Зафіксуйте початковий стан CP5<a class="headerlink" href="#cp5" title="Link to this heading">#</a></h3>
+<p>До візуального рефакторингу перевірте, що зараз працює:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> відкривається;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/stats</span></code> відкривається;</p></li>
+<li><p>ручна зміна сигналу працює;</p></li>
+<li><p>запуск/зупинка автоматичного режиму працюють;</p></li>
+<li><p>очищення таймера не створює дубльованих циклів;</p></li>
+<li><p>початкове завантаження GAS працює;</p></li>
+<li><p>«Повторити» можна продемонструвати після помилки запиту;</p></li>
+<li><p>«Зберегти поточний сигнал» змінює збережене серверне значення;</p></li>
+<li><p>перезавантаження відновлює збережений сигнал.</p></li>
+</ul>
+<p>Це ваш початковий стан для регресійної перевірки.</p>
+<div class="admonition important">
+<p class="admonition-title">Важливо</p>
+<p>Після кожного великого візуального рефакторингу повторюйте відповідну функціональну перевірку.
+Якщо інтерфейс став «красивішим», але збереження, Router або таймер перестали працювати, CP6
+не досягнуто.</p>
+</div>
+</section>
+<section id="id15">
+<h3><span class="section-number">6.6.2. </span>Крок 2. Встановіть Tailwind CSS і DaisyUI<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<p>У корені <strong>наявного</strong> Vite-проєкту виконайте:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>npm<span class="w"> </span>install<span class="w"> </span>tailwindcss<span class="w"> </span>@tailwindcss/vite<span class="w"> </span>daisyui
+</pre></div>
+</div>
+<p>Не створюйте новий Vite-проєкт.</p>
+<p>Перевірте <code class="docutils literal notranslate"><span class="pre">package.json</span></code>: наявні залежності React/Vite повинні залишитися.</p>
+</section>
+<section id="tailwind-vite">
+<h3><span class="section-number">6.6.3. </span>Крок 3. Додайте плагін Tailwind до наявної конфігурації Vite<a class="headerlink" href="#tailwind-vite" title="Link to this heading">#</a></h3>
+<p>У <code class="docutils literal notranslate"><span class="pre">vite.config.js</span></code> або <code class="docutils literal notranslate"><span class="pre">vite.config.ts</span></code> збережіть наявний плагін React і додайте
+плагін Tailwind.</p>
+<p>Приклад:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"vite"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">react</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@vitejs/plugin-react"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">tailwindcss</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@tailwindcss/vite"</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">defineConfig</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">tailwindcss</span><span class="p">(),</span><span class="w"> </span><span class="nx">react</span><span class="p">()],</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>Якщо у вашому конфігураційному файлі вже є інші потрібні плагіни/параметри, <strong>не замінюйте весь
+файл цим прикладом</strong>. Додайте тільки відсутню інтеграцію.</p>
+</section>
+<section id="tailwind-daisyui">
+<h3><span class="section-number">6.6.4. </span>Крок 4. Підключіть Tailwind і DaisyUI у головному файлі стилів<a class="headerlink" href="#tailwind-daisyui" title="Link to this heading">#</a></h3>
+<p>Знайдіть файл стилів, який уже імпортується вхідним файлом застосунку, наприклад
+<code class="docutils literal notranslate"><span class="pre">src/index.css</span></code>.</p>
+<p>На початку основного файлу стилів додайте:</p>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="p">@</span><span class="k">import</span><span class="w"> </span><span class="s2">"tailwindcss"</span><span class="p">;</span>
+<span class="p">@</span><span class="k">plugin</span><span class="w"> </span><span class="s2">"daisyui"</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Після цього запустіть застосунок і зробіть мінімальну перевірку запуску:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-primary"</span><span class="p">&gt;</span><span class="nx">Система</span><span class="w"> </span><span class="nx">інтерфейсу</span><span class="w"> </span><span class="nx">активна</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Якщо кнопка має оформлення DaisyUI, інтеграція працює.</p>
+<p>Не залишайте цю тестову кнопку у фінальному інтерфейсі, якщо вона не має ролі в застосунку.</p>
+</section>
+<section id="css">
+<h3><span class="section-number">6.6.5. </span>Крок 5. Приберіть CSS-конфлікти, але не видаляйте предметно-специфічні стилі механічно<a class="headerlink" href="#css" title="Link to this heading">#</a></h3>
+<p>Після початкового шаблону Vite і попередніх лабораторних у проєкті можуть бути:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">App.css</span></code>;</p></li>
+<li><p>початкові стилі;</p></li>
+<li><p>глобальний <code class="docutils literal notranslate"><span class="pre">button</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code>;</p></li>
+<li><p>глобальні правила <code class="docutils literal notranslate"><span class="pre">width</span></code>/<code class="docutils literal notranslate"><span class="pre">max-width</span></code>;</p></li>
+<li><p>старі стилі світлофора.</p></li>
+</ul>
+<p>Не ставте собі мету «видалити весь CSS».</p>
+<p>Розділіть стилі:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>початковий/демонстраційний стиль, що конфліктує → видалити/переробити
+компонування/відступи, які замінює Tailwind        → перенести за потреби
+геометрія ламп, специфічна для предметної області  → може залишитися, якщо це простіше
+</pre></div>
+</div>
+<p>Особливо перевірте глобальні селектори на кшталт:</p>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="nt">button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c">/* наявні правила */</span><span class="w"> </span><span class="p">}</span>
+<span class="nt">a</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c">/* наявні правила */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">#</span><span class="nn">root</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c">/* наявні правила */</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Вони можуть непомітно конфліктувати з класами компонентів DaisyUI.</p>
+</section>
+<section id="id16">
+<h3><span class="section-number">6.6.6. </span>Крок 6. Сформуйте спільні візуальні правила<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<p>До масового додавання класів визначте для проєкту спільну систему візуальних правил.</p>
+<p>Наприклад:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Роль в інтерфейсі</p></th>
+<th class="head"><p>Базовий шаблон</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>тло сторінки</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bg-base-200</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>поверхня вмісту</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">card</span> <span class="pre">bg-base-100</span> <span class="pre">shadow-sm</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>основна дія</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">btn</span> <span class="pre">btn-primary</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>другорядна дія</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">btn</span> <span class="pre">btn-outline</span></code> або <code class="docutils literal notranslate"><span class="pre">btn</span> <span class="pre">btn-ghost</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>дія зупинки/помилки</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">btn</span> <span class="pre">btn-error</span></code> / <code class="docutils literal notranslate"><span class="pre">btn-error</span> <span class="pre">btn-outline</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>інформаційне повідомлення</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alert</span> <span class="pre">alert-info</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>повідомлення про помилку</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alert</span> <span class="pre">alert-error</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>підтвердження успішної дії</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alert</span> <span class="pre">alert-success</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>компактна позначка стану</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">badge</span> <span class="pre">...</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>індикатор виконання запиту</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loading</span> <span class="pre">loading-spinner</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Це <strong>приклад спільних правил</strong>, а не вимога використовувати кожен клас. Важлива
+послідовність: однакова роль в інтерфейсі не повинна випадково отримувати різне візуальне
+значення на різних сторінках.</p>
+</section>
+<section id="id17">
+<h3><span class="section-number">6.6.7. </span>Крок 7. Уніфікуйте оболонку застосунку й навігацію<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<p>Оформіть макет, створений у ЛР4, як єдину оболонку застосунку.</p>
+<p>Приклад структури:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">AppLayout</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"min-h-dvh bg-base-200 text-base-content"</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">header</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"border-b border-base-300 bg-base-100"</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"navbar mx-auto max-w-5xl px-4"</span><span class="p">&gt;</span>
+<span class="w">          </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"flex-1"</span><span class="p">&gt;</span>
+<span class="w">            </span><span class="p">&lt;</span><span class="nt">NavLink</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">"/"</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"text-lg font-semibold"</span><span class="p">&gt;</span>
+<span class="w">              </span><span class="nx">Traffic</span><span class="w"> </span><span class="nx">Lights</span>
+<span class="w">            </span><span class="p">&lt;/</span><span class="nt">NavLink</span><span class="p">&gt;</span>
+<span class="w">          </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+<span class="w">          </span><span class="p">&lt;</span><span class="nt">nav</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"flex gap-1"</span><span class="w"> </span><span class="na">aria-label</span><span class="o">=</span><span class="s">"Основна навігація"</span><span class="p">&gt;</span>
+<span class="w">            </span><span class="p">&lt;</span><span class="nt">NavItem</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">"/traffic-light"</span><span class="p">&gt;</span><span class="nx">Світлофор</span><span class="p">&lt;/</span><span class="nt">NavItem</span><span class="p">&gt;</span>
+<span class="w">            </span><span class="p">&lt;</span><span class="nt">NavItem</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">"/stats"</span><span class="p">&gt;</span><span class="nx">Статистика</span><span class="p">&lt;/</span><span class="nt">NavItem</span><span class="p">&gt;</span>
+<span class="w">          </span><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">main</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"mx-auto w-full max-w-5xl p-4 sm:p-6"</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="p">&lt;</span><span class="nt">Outlet</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">NavItem</span></code> може бути невеликою обгорткою представлення над <code class="docutils literal notranslate"><span class="pre">NavLink</span></code>:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">NavItem</span><span class="p">({</span><span class="w"> </span><span class="nx">to</span><span class="p">,</span><span class="w"> </span><span class="nx">children</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">NavLink</span>
+<span class="w">      </span><span class="na">to</span><span class="o">=</span><span class="p">{</span><span class="nx">to</span><span class="p">}</span>
+<span class="w">      </span><span class="na">className</span><span class="o">=</span><span class="p">{({</span><span class="w"> </span><span class="nx">isActive</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">        </span><span class="sb">`btn btn-sm btn-ghost </span><span class="si">${</span><span class="nx">isActive</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"btn-active"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="si">}</span><span class="sb">`</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="nx">children</span><span class="p">}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">NavLink</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Тут <code class="docutils literal notranslate"><span class="pre">btn-active</span></code> є представленням стану маршруту. Router усе ще визначає активний
+маршрут; DaisyUI не стає шаром маршрутизації.</p>
+<section id="id18">
+<h4><span class="section-number">6.6.7.1. </span>Перевірка 1<a class="headerlink" href="#id18" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>навігація працює з клавіатури й миші;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> і <code class="docutils literal notranslate"><span class="pre">/stats</span></code> лишилися окремими маршрутами;</p></li>
+<li><p>активний маршрут візуально помітний;</p></li>
+<li><p>оболонка не створює горизонтального переповнення на вузькій області перегляду.</p></li>
+</ul>
+</section>
+</section>
+<section id="id19">
+<h3><span class="section-number">6.6.8. </span>Крок 8. Побудуйте адаптивний макет сторінки світлофора<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<p>Замість одного довгого стовпця або фіксованої ширини для настільного екрана використайте
+підхід від мобільного до ширшого макета.</p>
+<p>Наприклад:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"grid gap-6 lg:grid-cols-2"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">section</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card bg-base-100 shadow-sm"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card-body items-center"</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h1</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card-title"</span><span class="p">&gt;</span><span class="nx">Світлофор</span><span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">TrafficLights</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">section</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card bg-base-100 shadow-sm"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card-body gap-4"</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h2</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card-title"</span><span class="p">&gt;</span><span class="nx">Керування</span><span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">TrafficControls</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>На вузькій області перегляду секції йдуть одна під одною. На широкій — поруч.</p>
+<p>Уникайте жорстко заданого макета на кшталт:</p>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="nt">width</span><span class="o">:</span><span class="w"> </span><span class="nt">1200px</span><span class="o">;</span>
+<span class="nt">margin-left</span><span class="o">:</span><span class="w"> </span><span class="nt">300px</span><span class="o">;</span>
+</pre></div>
+</div>
+<p>якщо це робить сторінку непридатною на мобільній ширині.</p>
+</section>
+<section id="id20">
+<h3><span class="section-number">6.6.9. </span>Крок 9. Уніфікуйте ключові дії<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<p>Не надавайте кожній кнопці випадкову комбінацію класів.</p>
+<p>Приклад семантики:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"flex flex-wrap gap-2"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">button</span>
+<span class="w">    </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-primary"</span>
+<span class="w">    </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">startAutomatic</span><span class="p">}</span>
+<span class="w">    </span><span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">isAutomatic</span><span class="p">}</span>
+<span class="w">  </span><span class="p">&gt;</span>
+<span class="w">    </span><span class="nx">Запустити</span><span class="w"> </span><span class="nx">автоматичний</span><span class="w"> </span><span class="nx">режим</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">button</span>
+<span class="w">    </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-error btn-outline"</span>
+<span class="w">    </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">stopAutomatic</span><span class="p">}</span>
+<span class="w">    </span><span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">isAutomatic</span><span class="p">}</span>
+<span class="w">  </span><span class="p">&gt;</span>
+<span class="w">    </span><span class="nx">Stop</span><span class="w"> </span><span class="nx">automatic</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">button</span>
+<span class="w">    </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-outline"</span>
+<span class="w">    </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">saveCurrentSignal</span><span class="p">}</span>
+<span class="w">    </span><span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">saveState</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"loading"</span><span class="p">}</span>
+<span class="w">    </span><span class="na">aria-busy</span><span class="o">=</span><span class="p">{</span><span class="nx">saveState</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"loading"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">{</span><span class="nx">saveState</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"loading"</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"Збереження…"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"Зберегти поточний сигнал"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Важливо:</p>
+<ul class="simple">
+<li><p>«Запустити» не змінює <code class="docutils literal notranslate"><span class="pre">isAutomatic</span></code> через CSS;</p></li>
+<li><p>«Зупинити» не визначає очищення таймера через DaisyUI;</p></li>
+<li><p>«Зберегти» не вирішує збереження даних самостійно;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disabled</span></code> походить зі стану/умов, визначених раніше.</p></li>
+</ul>
+<p>Якщо ручні елементи керування сигналом недоступні під час автоматичного режиму, додайте явне
+пояснення:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nx">isAutomatic</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">p</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"text-sm text-base-content/70"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="nx">Ручні</span><span class="w"> </span><span class="nx">елементи</span><span class="w"> </span><span class="nx">керування</span><span class="w"> </span><span class="nx">недоступні</span><span class="p">,</span><span class="w"> </span><span class="nx">поки</span><span class="w"> </span><span class="nx">працює</span><span class="w"> </span><span class="nx">автоматичний</span><span class="w"> </span><span class="nx">режим</span><span class="p">.</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">)}</span>
+</pre></div>
+</div>
+<section id="id21">
+<h4><span class="section-number">6.6.9.1. </span>Перевірка 2<a class="headerlink" href="#id21" title="Link to this heading">#</a></h4>
+<p>Покажіть викладачу щонайменше три різні стани взаємодії:</p>
+<ol class="arabic simple">
+<li><p>«Запустити» доступна / «Зупинити» недоступна;</p></li>
+<li><p>автоматичний режим працює / «Запустити» недоступна;</p></li>
+<li><p>запит збереження виконується / кнопка «Зберегти поточний сигнал» недоступна й має видимий підпис стану.</p></li>
+</ol>
+</section>
+</section>
+<section id="id22">
+<h3><span class="section-number">6.6.10. </span>Крок 10. Уніфікуйте повідомлення про стан запиту<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
+<p>У ЛР5 <code class="docutils literal notranslate"><span class="pre">loading</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code> уже були станами застосунку. Тепер оформіть
+їх однією системою візуальних правил.</p>
+<p>Приклад завантаження:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"alert alert-info"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"loading loading-spinner loading-sm"</span><span class="w"> </span><span class="na">aria-hidden</span><span class="o">=</span><span class="s">"true"</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span><span class="nx">Завантажуємо</span><span class="w"> </span><span class="nx">стан</span><span class="w"> </span><span class="nx">світлофора</span><span class="p">...&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Приклад помилки:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"alert alert-error"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"flex flex-1 flex-col gap-1"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"font-semibold"</span><span class="p">&gt;</span><span class="nx">Не</span><span class="w"> </span><span class="nx">вдалося</span><span class="w"> </span><span class="nx">завантажити</span><span class="w"> </span><span class="nx">дані</span><span class="p">.&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"text-sm"</span><span class="p">&gt;{</span><span class="nx">loadError</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-sm"</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">reloadTrafficLights</span><span class="p">}&gt;</span>
+<span class="w">    </span><span class="nx">Повторити</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Приклад підтвердження збереження:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nx">saveState</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"success"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"alert alert-success"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span><span class="nx">Поточний</span><span class="w"> </span><span class="nx">сигнал</span><span class="w"> </span><span class="nx">збережено</span><span class="p">.&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">)}</span>
+</pre></div>
+</div>
+<p>Не змішуйте семантику:</p>
+<ul class="simple">
+<li><p>помилка не має виглядати як нейтральна інформація;</p></li>
+<li><p>завантаження не має виглядати як успіх;</p></li>
+<li><p>невдале збереження не показує підтвердження успіху.</p></li>
+</ul>
+</section>
+<section id="id23">
+<h3><span class="section-number">6.6.11. </span>Крок 11. Зробіть активний сигнал зрозумілим не лише кольором<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Light</span></code> може зберегти контракт <code class="docutils literal notranslate"><span class="pre">props</span></code> предметної області із попередніх лабораторних, але
+представлення має дати додатковий сигнал.</p>
+<p>Приклад статичного зіставлення класів:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">LIGHT_STYLES</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">red</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">active</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-red-500 shadow-lg shadow-red-500/40"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inactive</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-red-950/30"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">yellow</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">active</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-yellow-400 shadow-lg shadow-yellow-400/40"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inactive</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-yellow-950/30"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">green</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">active</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-green-500 shadow-lg shadow-green-500/40"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inactive</span><span class="o">:</span><span class="w"> </span><span class="s2">"bg-green-950/30"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Компонент може поєднати форму, підпис і позначку стану:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">Light</span><span class="p">({</span><span class="w"> </span><span class="nx">color</span><span class="p">,</span><span class="w"> </span><span class="nx">active</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">styles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">LIGHT_STYLES</span><span class="p">[</span><span class="nx">color</span><span class="p">];</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"flex items-center gap-3"</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">span</span>
+<span class="w">        </span><span class="na">className</span><span class="o">=</span><span class="p">{</span><span class="sb">`size-16 rounded-full transition </span><span class="si">${</span>
+<span class="w">          </span><span class="nx">active</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">styles</span><span class="p">.</span><span class="nx">active</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">styles</span><span class="p">.</span><span class="nx">inactive</span>
+<span class="w">        </span><span class="si">}</span><span class="sb">`</span><span class="p">}</span>
+<span class="w">        </span><span class="na">aria-hidden</span><span class="o">=</span><span class="s">"true"</span>
+<span class="w">      </span><span class="p">/&gt;</span>
+
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"min-w-20 capitalize"</span><span class="p">&gt;{</span><span class="nx">color</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+
+<span class="w">      </span><span class="p">{</span><span class="nx">active</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"badge badge-neutral"</span><span class="p">&gt;</span><span class="nx">Активний</span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Зверніть увагу: <code class="docutils literal notranslate"><span class="pre">styles.active</span></code> / <code class="docutils literal notranslate"><span class="pre">styles.inactive</span></code> містять повні назви класів Tailwind. Ми не будуємо <code class="docutils literal notranslate"><span class="pre">bg-${color}-...</span></code> під час виконання.</p>
+<p>Якщо у вашому <code class="docutils literal notranslate"><span class="pre">Light</span></code> уже є інша правильна структура, не переписуйте компонент
+тільки заради збігу з прикладом. Збережіть контракт і досягніть тієї самої
+якість взаємодії.</p>
+</section>
+<section id="stats">
+<h3><span class="section-number">6.6.12. </span>Крок 12. Оформіть <code class="docutils literal notranslate"><span class="pre">/stats</span></code> як адаптивне відображення даних<a class="headerlink" href="#stats" title="Link to this heading">#</a></h3>
+<p>Статистика має бути читабельною і на вузькій і на широкій області перегляду.</p>
+<p>Приклад:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stats stats-vertical w-full bg-base-100 shadow lg:stats-horizontal"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat-title"</span><span class="p">&gt;</span><span class="nx">Натискання</span><span class="w"> </span><span class="nx">червоного</span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat-value"</span><span class="p">&gt;{</span><span class="nx">redCount</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat-title"</span><span class="p">&gt;</span><span class="nx">Натискання</span><span class="w"> </span><span class="nx">жовтого</span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat-value"</span><span class="p">&gt;{</span><span class="nx">yellowCount</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat-title"</span><span class="p">&gt;</span><span class="nx">Натискання</span><span class="w"> </span><span class="nx">зеленого</span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"stat-value"</span><span class="p">&gt;{</span><span class="nx">greenCount</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Якщо лічильники у вашій моделі мають інші назви, використайте фактичний стан CP5.</p>
+<p>Перевірте:</p>
+<ul class="simple">
+<li><p>текст не обрізається;</p></li>
+<li><p>значення не виходить за контейнер;</p></li>
+<li><p>немає горизонтального переповнення;</p></li>
+<li><p>на широкій області перегляду дані використовують простір краще, ніж одна вузька колонка.</p></li>
+</ul>
+</section>
+<section id="id24">
+<h3><span class="section-number">6.6.13. </span>Крок 13. Перевірте підписи, фокус і семантику стану<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<p>Пройдіть усі інтерактивні елементи керування.</p>
+<p>Для кожної кнопки запитайте:</p>
+<ol class="arabic simple">
+<li><p>Чи є видимий підпис, який описує дію?</p></li>
+<li><p>Чи це справді <code class="docutils literal notranslate"><span class="pre">&lt;button&gt;</span></code>?</p></li>
+<li><p>Чи недоступна дія має нативний <code class="docutils literal notranslate"><span class="pre">disabled</span></code>?</p></li>
+<li><p>Чи зрозуміла причина недоступності?</p></li>
+<li><p>Чи фокус клавіатури лишився видимим?</p></li>
+</ol>
+<p>Для повідомлень про стан запиту запитайте:</p>
+<ol class="arabic simple">
+<li><p>Чи завантаження має текст?</p></li>
+<li><p>Чи помилка має повідомлення?</p></li>
+<li><p>Чи «Повторити» є інтерактивною кнопкою?</p></li>
+<li><p>Чи успіх не залежить лише від зеленого кольору?</p></li>
+<li><p>Чи індикатор виконання/іконка не є єдиним повідомленням?</p></li>
+</ol>
+<p>Для візуалізації світлофора:</p>
+<ol class="arabic simple">
+<li><p>Чи активний сигнал можна визначити не тільки за відтінком?</p></li>
+<li><p>Чи є текст/бейдж/підпис?</p></li>
+<li><p>Чи візуальний перехід не змінює єдине джерело актуального стану?</p></li>
+</ol>
+</section>
+<section id="id25">
+<h3><span class="section-number">6.6.14. </span>Крок 14. Перевірте вузьку й широку область перегляду<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<p>У DevTools браузера або зміною розміру вікна перевірте щонайменше:</p>
+<ul class="simple">
+<li><p>вузьку область перегляду, подібну до мобільної;</p></li>
+<li><p>широку область перегляду, подібну до настільної.</p></li>
+</ul>
+<p>На обох:</p>
+<ul class="simple">
+<li><p>навігація доступна;</p></li>
+<li><p>кнопки не перекриваються;</p></li>
+<li><p>світлофор не виходить за контейнер;</p></li>
+<li><p>картки не створюють горизонтального переповнення;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/stats</span></code> лишається читабельним;</p></li>
+<li><p>повідомлення про стан запиту не втрачає кнопку «Повторити»;</p></li>
+<li><p>текст не стає непридатним для читання.</p></li>
+</ul>
+<p>Не прив’язуйте критерії приймання до однієї конкретної моделі телефона. Важлива адаптивна
+поведінка.</p>
+</section>
+<section id="cp1cp5">
+<h3><span class="section-number">6.6.15. </span>Крок 15. Проведіть регресійну перевірку CP1–CP5<a class="headerlink" href="#cp1cp5" title="Link to this heading">#</a></h3>
+<p>Візуальний рефакторинг не повинен змінити роботу Router, Context, таймера або GAS.</p>
+<p>Після завершення перевірте:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CP1  повторне використання Light / TrafficLights    ПРОЙДЕНО?
+CP2  ручний стан/події/лічильники                    ПРОЙДЕНО?
+CP3  очищення таймера/ефекту                           ПРОЙДЕНО?
+CP4  маршрути + стан спільного провайдера              ПРОЙДЕНО?
+CP5  завантаження/збереження GAS між перезавантаженнями ПРОЙДЕНО?
+CP6  узгоджений/адаптивний/доступний інтерфейс          ПРОЙДЕНО?
+</pre></div>
+</div>
+<p>Особливо перевірте:</p>
+<ul class="simple">
+<li><p>навігація між маршрутами не скидає стан у пам’яті;</p></li>
+<li><p>автоматичний режим не створює дубльованого таймера;</p></li>
+<li><p>збереження не стало серверною синхронізацією на кожному кроці таймера;</p></li>
+<li><p>«Повторити» все ще викликає дію доступу до даних;</p></li>
+<li><p>значення предметної області світлофора не переїхали в конфігурацію CSS/DaisyUI.</p></li>
+</ul>
+</section>
+</section>
+<section id="id26">
+<h2><span class="section-number">6.7. </span>Контрольні точки виконання<a class="headerlink" href="#id26" title="Link to this heading">#</a></h2>
+<p>Перед завершенням роботи продемонструйте п’ять ключових перевірок:</p>
+<ol class="arabic simple">
+<li><p>Tailwind CSS підключений через Vite, DaisyUI — як плагін Tailwind, а наявну конфігурацію React не втрачено;</p></li>
+<li><p>оболонка, навігація та основні дії використовують спільні візуальні правила, а активний маршрут помітний;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> і <code class="docutils literal notranslate"><span class="pre">/stats</span></code> придатні для вузької та широкої області перегляду без основного горизонтального переповнення;</p></li>
+<li><p>завантаження, помилка, успіх і недоступна дія мають зрозумілі повідомлення, а активний сигнал визначається не лише кольором;</p></li>
+<li><p>статичні класи Tailwind для сигналів, стан предметної області та регресійні перевірки CP1–CP5 підтверджують, що візуальний рефакторинг не змінив поведінку застосунку.</p></li>
+</ol>
+</section>
+<section id="id27">
+<h2><span class="section-number">6.8. </span>Самоперевірка<a class="headerlink" href="#id27" title="Link to this heading">#</a></h2>
+<p>Дайте відповіді на запитання і будьте готові пояснити їх під час захисту:</p>
+<ol class="arabic simple">
+<li><p>Чим система інтерфейсу відрізняється від набору локальних CSS-стилів?</p></li>
+<li><p>Яку роль у CP6 виконує Tailwind CSS?</p></li>
+<li><p>Яку роль виконує DaisyUI?</p></li>
+<li><p>Чому клас компонента DaisyUI не повинен визначати стан предметної області?</p></li>
+<li><p>Як Tailwind підключається до сучасного Vite-проєкту у цій роботі?</p></li>
+<li><p>Де підключається DaisyUI?</p></li>
+<li><p>Чому базова ЛР6 не вимагає власної конфігурації Tailwind?</p></li>
+<li><p>Що таке система візуальних правил?</p></li>
+<li><p>Назвіть 2–3 повторно використовувані візуальні шаблони вашого застосунку.</p></li>
+<li><p>Чому <code class="docutils literal notranslate"><span class="pre">disabled</span></code> краще задавати як нативний атрибут <code class="docutils literal notranslate"><span class="pre">&lt;button&gt;</span></code>?</p></li>
+<li><p>Чому прозорості недостатньо для пояснення недоступного стану?</p></li>
+<li><p>Чому стан помилки не повинен передаватися лише червоним кольором?</p></li>
+<li><p>Чому активний сигнал світлофора потребує додаткового текстового каналу/підпису?</p></li>
+<li><p>Чому <code class="docutils literal notranslate"><span class="pre">bg-${color}-500</span></code> є проблемним шаблоном Tailwind?</p></li>
+<li><p>Як правильно зіставити колір предметної області з класами Tailwind?</p></li>
+<li><p>Що означає адаптивний макет за принципом «спочатку мобільний»?</p></li>
+<li><p>Як змінюється <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> на контрольній точці ширини?</p></li>
+<li><p>Як змінюється <code class="docutils literal notranslate"><span class="pre">/stats</span></code> на контрольній точці ширини?</p></li>
+<li><p>Чим призначення <code class="docutils literal notranslate"><span class="pre">role=&quot;status&quot;</span></code> відрізняється від <code class="docutils literal notranslate"><span class="pre">role=&quot;alert&quot;</span></code> у вашому інтерфейсі?</p></li>
+<li><p>Чому індикатор виконання без тексту недостатньо інформативний під час завантаження?</p></li>
+<li><p>Чому візуальний рефакторинг не повинен переносити логіку таймера в CSS-анімацію?</p></li>
+<li><p>Де у вашому проєкті закінчується відповідальність бібліотеки інтерфейсу?</p></li>
+<li><p>Де починається відповідальність <code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code>?</p></li>
+<li><p>Які можливості CP1–CP5 ви перевірили після рефакторингу?</p></li>
+<li><p>Який доказ показує, що CP6 — це не лише «ми встановили DaisyUI»?</p></li>
+</ol>
+</section>
+<section id="id28">
+<h2><span class="section-number">6.9. </span>Критерії приймання<a class="headerlink" href="#id28" title="Link to this heading">#</a></h2>
+<p>Робота вважається виконаною, якщо одночасно виконані всі умови:</p>
+<ul class="simple">
+<li><p>застосунок продовжує CP5 без створення нового незалежного React-проєкту;</p></li>
+<li><p>Tailwind CSS реально використовується для представлення/компонування;</p></li>
+<li><p>DaisyUI реально використовується для повторюваних шаблонів компонентів;</p></li>
+<li><p>інтеграція Vite використовує <code class="docutils literal notranslate"><span class="pre">&#64;tailwindcss/vite</span></code>;</p></li>
+<li><p>головний файл стилів містить <code class="docutils literal notranslate"><span class="pre">&#64;import</span> <span class="pre">&quot;tailwindcss&quot;</span></code> і <code class="docutils literal notranslate"><span class="pre">&#64;plugin</span> <span class="pre">&quot;daisyui&quot;</span></code>;</p></li>
+<li><p>оболонка застосунку й навігація мають послідовний вигляд;</p></li>
+<li><p>ключові дії мають узгоджені шаблони основної/другорядної/зупиняльної дії;</p></li>
+<li><p>нативний <code class="docutils literal notranslate"><span class="pre">disabled</span></code> використовується для недоступних кнопок;</p></li>
+<li><p>причина недоступного стану зрозуміла там, де вона неочевидна;</p></li>
+<li><p>стан завантаження має індикатор виконання і видиме текстове повідомлення;</p></li>
+<li><p>стан помилки має повідомлення і кнопку «Повторити»;</p></li>
+<li><p>успішне/підтверджене збереження має видиме текстове підтвердження;</p></li>
+<li><p>активний сигнал світлофора позначений не тільки кольором;</p></li>
+<li><p>службові класи Tailwind для кольорів сигналів задані повними статичними рядками класів;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> придатний на вузькій і широкій області перегляду;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/stats</span></code> придатний на вузькій і широкій області перегляду;</p></li>
+<li><p>адаптивний макет не створює основного горизонтального переповнення;</p></li>
+<li><p>повторювані візуальні шаблони не дублюються хаотичними комбінаціями класів без
+причини;</p></li>
+<li><p>рефакторинг представлення не переносить бізнес-логіку в компоненти/бібліотеку інтерфейсу;</p></li>
+<li><p>життєвий цикл таймера/ефекту з CP3 продовжує працювати;</p></li>
+<li><p>володіння Router/Context із CP4 не змінено;</p></li>
+<li><p>завантаження/збереження/повтор запиту/збереження між перезавантаженнями в GAS із CP5 продовжують працювати;</p></li>
+<li><p>студент може показати щонайменше 2–3 повторно використовувані візуальні шаблони й пояснити їхню
+відповідальність.</p></li>
+</ul>
+</section>
+<section id="id29">
+<h2><span class="section-number">6.10. </span>Додаткове завдання<a class="headerlink" href="#id29" title="Link to this heading">#</a></h2>
+<p>Після виконання базових критеріїв можна додати <strong>перемикач теми</strong> або одну додаткову
+тему DaisyUI.</p>
+<p>Наприклад, перемикач теми може змінювати налаштування представлення, але:</p>
+<ul class="simple">
+<li><p>не додавайте стан теми до <code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code> лише тому, що Context уже
+існує;</p></li>
+<li><p>не змінюйте стан сигналу/предметної області при зміні теми;</p></li>
+<li><p>не використовуйте тему як заміну підписів доступності;</p></li>
+<li><p>базовий інтерфейс має бути придатним до використання і без розширення.</p></li>
+</ul>
+<p>Інше обмежене розширення — винести повторювані повідомлення про стан запиту у невеликий
+компонент представлення <code class="docutils literal notranslate"><span class="pre">AsyncStatus</span></code>, якщо у вашій реалізації справді є два або
+більше місць із однаковою структурою.</p>
+</section>
+<section id="id30">
+<h2><span class="section-number">6.11. </span>Поза основним обсягом ЛР6<a class="headerlink" href="#id30" title="Link to this heading">#</a></h2>
+<p>У цій роботі не потрібно реалізовувати:</p>
+<ul class="simple">
+<li><p>перебудову моделі предметної області;</p></li>
+<li><p>нові можливості світлофора;</p></li>
+<li><p>нові кінцеві точки GAS;</p></li>
+<li><p>CRUD;</p></li>
+<li><p>автентифікацію/вхід/вихід;</p></li>
+<li><p>захищені маршрути;</p></li>
+<li><p>доступ на основі ролей;</p></li>
+<li><p>Redux/RTK Query/TanStack Query лише заради оформлення інтерфейсу;</p></li>
+<li><p>пакет системи дизайну виробничого рівня;</p></li>
+<li><p>Storybook;</p></li>
+<li><p>тестування знімками компонентів як окрему тему;</p></li>
+<li><p>власний генератор тем;</p></li>
+<li><p>складну архітектуру темного режиму;</p></li>
+<li><p>повний аудит WCAG;</p></li>
+<li><p>публікацію/хостинг;</p></li>
+<li><p>розгортання на Netlify/Vercel/GitHub Pages.</p></li>
+</ul>
+<p>Публікація не входить до цієї роботи. Автентифікація та контроль доступу стануть
+головною темою ЛР7.</p>
+</section>
+<section id="id31">
+<h2><span class="section-number">6.12. </span>Результат<a class="headerlink" href="#id31" title="Link to this heading">#</a></h2>
+<p><strong>CP6:</strong> наскрізний React SPA зі збереженими можливостями CP1–CP5 і послідовною
+системою інтерфейсу на Tailwind CSS + DaisyUI. Застосунок має узгоджену оболонку,
+навігацію, систему оформлення дій та повідомлення про стан запитів; <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> і <code class="docutils literal notranslate"><span class="pre">/stats</span></code>
+адаптуються до вузької/широкої області перегляду; стани <code class="docutils literal notranslate"><span class="pre">disabled</span></code>/<code class="docutils literal notranslate"><span class="pre">loading</span></code>/<code class="docutils literal notranslate"><span class="pre">error</span></code>/<code class="docutils literal notranslate"><span class="pre">success</span></code>
+зрозумілі не лише за кольором; сигнал світлофора має додатковий текстовий канал стану;
+бібліотека представлення не володіє станом предметної області й не змінює роботу Router,
+Context, таймера або GAS.</p>
+<p>Цей стан проєкту є початковим для ЛР7, де буде додано окрему модель автентифікації,
+вхід/вихід і захищений доступ без змішування стану автентифікації з
+<code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../lab05/index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">попередній</p>
+        <p class="prev-next-title"><span class="section-number">5. </span>Лабораторна робота №5. Асинхронні дані та GAS API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../lab07/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">наступний</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Лабораторна робота №7. Автентифікація та контроль доступу</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Зміст
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">6.1. Мета роботи</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">6.2. Результати навчання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">6.3. Передумови та початковий стан проєкту</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">6.4. Теоретичний мінімум</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">6.4.1. Система інтерфейсу — це правила, а не «зробити красивіше»</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tailwind-css-daisyui">6.4.2. Tailwind CSS і DaisyUI мають різні ролі</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vite-css-css-first">6.4.3. Актуальне налаштування Vite використовує підхід «спочатку CSS» (CSS-first)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">6.4.4. Бібліотека інтерфейсу не повинна приховувати стан предметної області</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">6.4.5. Стан представлення не дорівнює стану предметної області</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">6.4.6. Недоступний стан — це і поведінка, і пояснення</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">6.4.7. Колір не повинен бути єдиним носієм значення</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tailwind">6.4.8. Назви класів Tailwind мають бути статично видимі</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">6.4.9. Адаптивний дизайн починається з вузької області перегляду</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#react">6.4.10. Повторно використовуваний візуальний шаблон не завжди означає новий React-компонент</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6.4.11. Доступність — це частина якості взаємодії</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">6.4.12. Анімація повідомляє про зміну стану</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">6.5. Постановка задачі</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">6.6. Виконання</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cp5">6.6.1. Крок 1. Зафіксуйте початковий стан CP5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">6.6.2. Крок 2. Встановіть Tailwind CSS і DaisyUI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tailwind-vite">6.6.3. Крок 3. Додайте плагін Tailwind до наявної конфігурації Vite</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tailwind-daisyui">6.6.4. Крок 4. Підключіть Tailwind і DaisyUI у головному файлі стилів</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#css">6.6.5. Крок 5. Приберіть CSS-конфлікти, але не видаляйте предметно-специфічні стилі механічно</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">6.6.6. Крок 6. Сформуйте спільні візуальні правила</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">6.6.7. Крок 7. Уніфікуйте оболонку застосунку й навігацію</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">6.6.7.1. Перевірка 1</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">6.6.8. Крок 8. Побудуйте адаптивний макет сторінки світлофора</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">6.6.9. Крок 9. Уніфікуйте ключові дії</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">6.6.9.1. Перевірка 2</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">6.6.10. Крок 10. Уніфікуйте повідомлення про стан запиту</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">6.6.11. Крок 11. Зробіть активний сигнал зрозумілим не лише кольором</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stats">6.6.12. Крок 12. Оформіть <code class="docutils literal notranslate"><span class="pre">/stats</span></code> як адаптивне відображення даних</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">6.6.13. Крок 13. Перевірте підписи, фокус і семантику стану</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">6.6.14. Крок 14. Перевірте вузьку й широку область перегляду</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cp1cp5">6.6.15. Крок 15. Проведіть регресійну перевірку CP1–CP5</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">6.7. Контрольні точки виконання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">6.8. Самоперевірка</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">6.9. Критерії приймання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">6.10. Додаткове завдання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">6.11. Поза основним обсягом ЛР6</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">6.12. Результат</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Автор Author name not set
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

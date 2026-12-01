@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+
+
+<html lang="uk" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8. Залікова робота: «Сторінка “Світлофор F1”» &#8212; Web-програмування: лабораторні роботи</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=0a3c33aa"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'assessment/index';</script>
+    <link rel="index" title="Індекс" href="../genindex.html" />
+    <link rel="search" title="Пошук" href="../search.html" />
+    <link rel="prev" title="7. Лабораторна робота №7. Автентифікація та контроль доступу" href="../labs/lab07/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="uk"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Web-програмування: лабораторні роботи</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Пошук" aria-label="Пошук" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Пошук</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab01/index.html">1. Лабораторна робота №1. Компонентна модель «Світлофора»</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab02/index.html">2. Лабораторна робота №2. Стан, події та похідний інтерфейс</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab03/index.html">3. Лабораторна робота №3. Поведінка в часі, ефекти та анімація</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab04/index.html">4. Лабораторна робота №4. Маршрутизація та спільний стан застосунку</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab05/index.html">5. Лабораторна робота №5. Асинхронні дані та GAS API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab06/index.html">6. Лабораторна робота №6. Система інтерфейсу та якість взаємодії</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../labs/lab07/index.html">7. Лабораторна робота №7. Автентифікація та контроль доступу</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">8. Залікова робота: «Сторінка “Світлофор F1”»</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Завантажте цю сторінку">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/assessment/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Завантажити вихідний файл"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Друк у форматі PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Повноекранний режим"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Пошук" aria-label="Пошук" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Залікова робота: «Сторінка “Світлофор F1”»</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Зміст </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">8.1. 1. Роут і сторінка</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">8.1.1. 1.1. Створити нову сторінку</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">8.1.2. 1.2. Додати роут</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">8.1.3. 1.3. Обмежити доступ</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">8.2. 2. Розширення існуючого контексту / стану</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">8.2.1. 2.1. Додати підтримку F1-світлофора</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">8.2.2. 2.2. Забезпечити синхронізацію</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">8.3. 3. Компонент світлофора Формули-1</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">8.3.1. 3.1. Створити новий компонент</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">8.3.2. 3.2. Зміна стану</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">8.3.3. 3.3. Обмеження для кнопки</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ui">8.4. 4. Оновлення UI</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">8.4.1. 4.1. Відображення світлофорів</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">8.4.2. 4.2. Оформлення</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">8.5. 5. Навігація</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">8.5.1. 5.1. Пункт у меню</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">8.5.2. 5.2. Умовне відображення</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">8.6. 6. Публікація та репозиторій</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">8.6.1. 6.1. Опублікувати проєкт</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">8.6.2. 6.2. Запушити роботу</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">8.7. 7. Звіт</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">8.8. 8. Оцінювання</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="f1">
+<span id="assessment-f1"></span><h1><span class="section-number">8. </span>Залікова робота: «Сторінка “Світлофор F1”»<a class="headerlink" href="#f1" title="Link to this heading">#</a></h1>
+<p><strong>Мета:</strong>
+Розширити існуючий проєкт <strong>«Світлофор»</strong>, створений під час семестрової роботи, додавши <strong>захищену сторінку “Світлофор F1”</strong> з окремим компонентом світлофора Формули-1 та синхронізацією з автомобільним світлофором.</p>
+<section id="id1">
+<h2><span class="section-number">8.1. </span>1. Роут і сторінка<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h3><span class="section-number">8.1.1. </span>1.1. Створити нову сторінку<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Створити компонент сторінки, наприклад: <code class="docutils literal notranslate"><span class="pre">F1TrafficLightPage</span></code>.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3><span class="section-number">8.1.2. </span>1.2. Додати роут<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Додати маршрут, наприклад: <code class="docutils literal notranslate"><span class="pre">/f1-traffic-light</span></code> (можна іншу логічну назву).</p></li>
+<li><p>Підключити його до існуючого <strong>React Router</strong>.</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3><span class="section-number">8.1.3. </span>1.3. Обмежити доступ<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Налаштувати, щоб сторінка була <strong>доступна лише для авторизованих користувачів</strong>
+(використати вже наявний у проєкті механізм перевірки авторизації).</p></li>
+</ul>
+</section>
+</section>
+<section id="id5">
+<h2><span class="section-number">8.2. </span>2. Розширення існуючого контексту / стану<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h3><span class="section-number">8.2.1. </span>2.1. Додати підтримку F1-світлофора<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>Розширити наявний контекст/стан (наприклад, <code class="docutils literal notranslate"><span class="pre">TrafficLightContext</span></code> або аналогічний), додавши:</p>
+<ul class="simple">
+<li><p>стан <strong>автомобільного світлофора</strong> (як у вихідному проєкті);</p></li>
+<li><p>стан <strong>світлофора F1</strong>;</p></li>
+<li><p>прапорець / логіку, коли <strong>кнопка керування F1-світлофором має бути заблокована</strong>.</p></li>
+</ul>
+</section>
+<section id="id7">
+<h3><span class="section-number">8.2.2. </span>2.2. Забезпечити синхронізацію<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>Логіка в контексті (або в окремому шарі стану) має гарантувати узгоджену роботу:</p>
+<ul class="simple">
+<li><p>коли <strong>автомобільний світлофор</strong> показує <strong>зелене світло</strong>,
+– світлофор F1 має бути в стані <strong>«Стоп»</strong>;
+– кнопка керування F1 має бути <strong>заблокована</strong>;</p></li>
+<li><p>в інших станах автомобільного світлофора кнопка F1 може бути <strong>активною</strong>.</p></li>
+</ul>
+</section>
+</section>
+<section id="id8">
+<h2><span class="section-number">8.3. </span>3. Компонент світлофора Формули-1<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<section id="id9">
+<h3><span class="section-number">8.3.1. </span>3.1. Створити новий компонент<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Створити компонент <code class="docutils literal notranslate"><span class="pre">F1TrafficLight</span></code>, який відображає щонайменше два стани:</p>
+<ul>
+<li><p><strong>«Стоп»</strong> (червоне світло);</p></li>
+<li><p><strong>«Старт»</strong> (зелене світло).</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id10">
+<h3><span class="section-number">8.3.2. </span>3.2. Зміна стану<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>Реалізувати зміну стану світлофора F1:</p>
+<ul class="simple">
+<li><p><strong>автоматично</strong> — кожні <strong>10 секунд</strong>;</p></li>
+<li><p><strong>вручну</strong> — за допомогою кнопки, яку може натиснути користувач.</p></li>
+</ul>
+</section>
+<section id="id11">
+<h3><span class="section-number">8.3.3. </span>3.3. Обмеження для кнопки<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<p>Якщо автомобільний світлофор показує <strong>зелене світло</strong>:</p>
+<ul class="simple">
+<li><p>стан F1-світлофора має бути примусово <strong>«Стоп»</strong>;</p></li>
+<li><p>кнопка керування F1-світлофором має бути <strong>заблокована</strong> (<code class="docutils literal notranslate"><span class="pre">disabled</span></code>).</p></li>
+</ul>
+</section>
+</section>
+<section id="ui">
+<h2><span class="section-number">8.4. </span>4. Оновлення UI<a class="headerlink" href="#ui" title="Link to this heading">#</a></h2>
+<section id="id12">
+<h3><span class="section-number">8.4.1. </span>4.1. Відображення світлофорів<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>На сторінці <code class="docutils literal notranslate"><span class="pre">F1TrafficLightPage</span></code> необхідно:</p>
+<ul class="simple">
+<li><p>Відобразити <strong>автомобільний світлофор</strong> з текстовим або візуальним описом поточного стану.</p></li>
+<li><p>Відобразити <strong>світлофор F1</strong> (компонент <code class="docutils literal notranslate"><span class="pre">F1TrafficLight</span></code>).</p></li>
+<li><p>Додати <strong>кнопку</strong> для керування F1-світлофором:</p>
+<ul>
+<li><p>зрозумілий текст на кнопці;</p></li>
+<li><p>чіткий стан: <strong>активна / заблокована</strong>;</p></li>
+<li><p>при блокуванні — коротке пояснення, наприклад:
+<em>«Не можна змінювати, коли авто-світлофор зелений»</em>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id13">
+<h3><span class="section-number">8.4.2. </span>4.2. Оформлення<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Зробити охайний, логічний лейаут сторінки.</p></li>
+<li><p>Використати <strong>Tailwind</strong> / <strong>DaisyUI</strong> (якщо вже застосовуються в проєкті).</p></li>
+</ul>
+</section>
+</section>
+<section id="id14">
+<h2><span class="section-number">8.5. </span>5. Навігація<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<section id="id15">
+<h3><span class="section-number">8.5.1. </span>5.1. Пункт у меню<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Додати до навігації (наприклад, у <code class="docutils literal notranslate"><span class="pre">Navbar</span></code>) пункт <strong>«Світлофор F1»</strong>, який веде на <code class="docutils literal notranslate"><span class="pre">/f1-traffic-light</span></code>.</p></li>
+</ul>
+</section>
+<section id="id16">
+<h3><span class="section-number">8.5.2. </span>5.2. Умовне відображення<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Налаштувати, щоб цей пункт меню був <strong>видимий тільки для авторизованих користувачів</strong>.</p></li>
+</ul>
+</section>
+</section>
+<section id="id17">
+<h2><span class="section-number">8.6. </span>6. Публікація та репозиторій<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<section id="id18">
+<h3><span class="section-number">8.6.1. </span>6.1. Опублікувати проєкт<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Оновити / налаштувати публікацію (Netlify / Vercel / GitHub Pages або інший сервіс).</p></li>
+<li><p>Переконатися, що сторінка <strong>«Світлофор F1»</strong> відкривається <strong>лише після авторизації</strong>.</p></li>
+</ul>
+</section>
+<section id="id19">
+<h3><span class="section-number">8.6.2. </span>6.2. Запушити роботу<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Запушити всі зміни до віддаленого репозиторію (<strong>GitHub Classroom</strong>).</p></li>
+<li><p>Переконатися, що:</p>
+<ul>
+<li><p>у репозиторії є <strong>актуальний код</strong>;</p></li>
+<li><p>у <strong>README</strong> або в описі завдання додано <strong>посилання на опубліковану версію</strong>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="id20">
+<h2><span class="section-number">8.7. </span>7. Звіт<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Оформити звіт згідно з вимогами курсу.</p></li>
+<li><p>Додати <strong>посилання на репозиторій</strong> та <strong>опубліковану версію</strong> у <strong>Google Classroom</strong>.</p></li>
+</ul>
+</section>
+<section id="id21">
+<h2><span class="section-number">8.8. </span>8. Оцінювання<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Повнота виконання завдання</strong> — <strong>20 балів</strong></p></li>
+<li><p><strong>Захист роботи (усне пояснення, демонстрація)</strong> — <strong>10 балів</strong></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../labs/lab07/index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">попередній</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Лабораторна робота №7. Автентифікація та контроль доступу</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Зміст
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">8.1. 1. Роут і сторінка</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">8.1.1. 1.1. Створити нову сторінку</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">8.1.2. 1.2. Додати роут</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">8.1.3. 1.3. Обмежити доступ</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">8.2. 2. Розширення існуючого контексту / стану</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">8.2.1. 2.1. Додати підтримку F1-світлофора</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">8.2.2. 2.2. Забезпечити синхронізацію</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">8.3. 3. Компонент світлофора Формули-1</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">8.3.1. 3.1. Створити новий компонент</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">8.3.2. 3.2. Зміна стану</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">8.3.3. 3.3. Обмеження для кнопки</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ui">8.4. 4. Оновлення UI</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">8.4.1. 4.1. Відображення світлофорів</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">8.4.2. 4.2. Оформлення</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">8.5. 5. Навігація</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">8.5.1. 5.1. Пункт у меню</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">8.5.2. 5.2. Умовне відображення</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">8.6. 6. Публікація та репозиторій</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">8.6.1. 6.1. Опублікувати проєкт</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">8.6.2. 6.2. Запушити роботу</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">8.7. 7. Звіт</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">8.8. 8. Оцінювання</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Автор Author name not set
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

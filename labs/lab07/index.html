@@ -1,0 +1,1669 @@
+
+<!DOCTYPE html>
+
+
+<html lang="uk" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7. Лабораторна робота №7. Автентифікація та контроль доступу &#8212; Web-програмування: лабораторні роботи</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=0a3c33aa"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'labs/lab07/index';</script>
+    <link rel="index" title="Індекс" href="../../genindex.html" />
+    <link rel="search" title="Пошук" href="../../search.html" />
+    <link rel="next" title="8. Залікова робота: «Сторінка “Світлофор F1”»" href="../../assessment/index.html" />
+    <link rel="prev" title="6. Лабораторна робота №6. Система інтерфейсу та якість взаємодії" href="../lab06/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="uk"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Web-програмування: лабораторні роботи</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Пошук" aria-label="Пошук" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Пошук</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lab01/index.html">1. Лабораторна робота №1. Компонентна модель «Світлофора»</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab02/index.html">2. Лабораторна робота №2. Стан, події та похідний інтерфейс</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab03/index.html">3. Лабораторна робота №3. Поведінка в часі, ефекти та анімація</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab04/index.html">4. Лабораторна робота №4. Маршрутизація та спільний стан застосунку</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab05/index.html">5. Лабораторна робота №5. Асинхронні дані та GAS API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab06/index.html">6. Лабораторна робота №6. Система інтерфейсу та якість взаємодії</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">7. Лабораторна робота №7. Автентифікація та контроль доступу</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assessment/index.html">8. Залікова робота: «Сторінка “Світлофор F1”»</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Завантажте цю сторінку">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/labs/lab07/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Завантажити вихідний файл"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Друк у форматі PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Повноекранний режим"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Пошук" aria-label="Пошук" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Лабораторна робота №7. Автентифікація та контроль доступу</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Зміст </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">7.1. Мета роботи</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">7.2. Результати навчання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">7.3. Передумови та початковий стан проєкту</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">7.4. Теоретичний мінімум</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">7.4.1. Автентифікація, авторизація та захист маршруту — не одне й те саме</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">7.4.2. Стан автентифікації має окремого власника</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#user-isauthenticated">7.4.3. <code class="docutils literal notranslate"><span class="pre">user</span></code> зберігає стан автентифікації, <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> — похідне значення</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">7.4.4. Тестові облікові дані — приклад, а не секрет</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#context">7.4.5. Context описує можливості автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">7.4.6. Захищений маршрут перевіряє доступ перед показом сторінки</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#outlet">7.4.7. <code class="docutils literal notranslate"><span class="pre">Outlet</span></code> дозволяє захистити гілку маршрутів</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">7.4.8. Прихований пункт навігації не замінює захист маршруту</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">7.4.9. Початково запитаний маршрут зберігає контекст переходу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#replace">7.4.10. Чому після входу/виходу корисний <code class="docutils literal notranslate"><span class="pre">replace</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">7.4.11. Захищена дія повинна бути наявною можливістю</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">7.4.12. Збереження автентифікації після перезавантаження не входить до базового варіанта</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gas">7.4.13. Захист у клієнтській частині не захищає кінцеву точку GAS</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">7.5. Постановка задачі</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">7.6. Виконання</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cp6">7.6.1. Крок 1. Зафіксуйте початковий стан CP6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">7.6.2. Крок 2. Створіть окремий модуль автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">7.6.3. Крок 3. Додайте заздалегідь визначеного тестового користувача</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authprovider">7.6.4. Крок 4. Реалізуйте <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#useauth">7.6.5. Крок 5. Додайте <code class="docutils literal notranslate"><span class="pre">useAuth()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">7.6.6. Крок 6. Розмістіть <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> у дереві застосунку</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loginpage">7.6.7. Крок 7. Створіть <code class="docutils literal notranslate"><span class="pre">LoginPage</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">7.6.8. Крок 8. Обробіть неправильні облікові дані як локальний стан інтерфейсу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#requireauth">7.6.9. Крок 9. Створіть <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#control">7.6.10. Крок 10. Додайте захищений <code class="docutils literal notranslate"><span class="pre">/control</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">7.6.11. Крок 11. Перенесіть інтерфейс керування, а не логіку предметної області</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">7.6.12. Крок 12. Зробіть «Зберегти поточний сигнал» захищеною наявною дією</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">7.6.13. Крок 13. Реалізуйте повернення до початково запитаного маршруту після входу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">7.6.14. Крок 14. Зробіть навігацію залежною від стану автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">7.6.15. Крок 15. Реалізуйте сценарій виходу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">7.6.16. Крок 16. Перевірте семантику перезавантаження</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">7.6.17. Крок 17. Перевірте межу безпеки окремо від інтерфейсу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cp1cp6">7.6.18. Крок 18. Проведіть регресійну перевірку CP1–CP6</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">7.7. Контрольні точки виконання</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a">7.7.1. Контрольна точка A — володіння станом автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b">7.7.2. Контрольна точка B — захист від прямого переходу до маршруту</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c">7.7.3. Контрольна точка C — умовна навігація</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d">7.7.4. Контрольна точка D — захищена наявна дія запису</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#e">7.7.5. Контрольна точка E — вихід і перезавантаження</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">7.8. Самоперевірка</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">7.9. Критерії приймання</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">7.9.1. Модель автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">7.9.2. Маршрутизація</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">7.9.3. Інтерфейс доступу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">7.9.4. Межі стану</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">7.9.5. Розуміння меж безпеки</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">7.9.6. Регресійна перевірка</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">7.10. Додаткове завдання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">7.11. Поза основним обсягом ЛР7</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">7.12. Результат</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="o7">
+<span id="lab-07"></span><h1><span class="section-number">7. </span>Лабораторна робота №7. Автентифікація та контроль доступу<a class="headerlink" href="#o7" title="Link to this heading">#</a></h1>
+<p><strong>Контрольна точка:</strong> CP7</p>
+<section id="id1">
+<h2><span class="section-number">7.1. </span>Мета роботи<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Навчитися відокремлювати стан автентифікації від стану предметної області React-застосунку,
+організовувати життєвий цикл входу/виходу через окремий Context, захищати маршрут від
+прямого доступу без входу, змінювати навігацію відповідно до стану автентифікації та
+застосовувати клієнтську політику доступу до вже наявної дії запису.</p>
+<p>У цій роботі ми <strong>не будуємо систему автентифікації виробничого рівня</strong>. Дані користувача будуть
+навчальними й зберігатимуться тільки в пам’яті React-застосунку. Мета ЛР7 —
+зрозуміти, хто володіє станом автентифікації, як працює захист маршруту (route guard) і де проходить межа між
+поведінкою доступу в інтерфейсі та справжньою серверною авторизацією.</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">7.2. </span>Результати навчання<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>Після виконання роботи ви повинні вміти:</p>
+<ul class="simple">
+<li><p>пояснити різницю між автентифікацією, авторизацією та захистом маршруту на клієнтській стороні;</p></li>
+<li><p>створити окремий <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>, не змішуючи стан автентифікації зі
+<code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code>;</p></li>
+<li><p>зберігати <code class="docutils literal notranslate"><span class="pre">user</span></code> як єдине змінне значення стану автентифікації, а <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> отримувати як
+похідне значення;</p></li>
+<li><p>реалізувати навчальний вхід/вихід на основі заздалегідь визначеного тестового користувача;</p></li>
+<li><p>створити публічний <code class="docutils literal notranslate"><span class="pre">/login</span></code> і захищений <code class="docutils literal notranslate"><span class="pre">/control</span></code>;</p></li>
+<li><p>захистити прямий перехід за URL через <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code>;</p></li>
+<li><p>після успішного входу повернути користувача до маршруту, який він намагався
+відкрити;</p></li>
+<li><p>використовувати навігацію із заміною запису історії там, де попередній крок входу не повинен
+залишатися окремим записом історії;</p></li>
+<li><p>змінювати навігацію відповідно до стану автентифікації;</p></li>
+<li><p>перенести вже наявні можливості керування до захищеної сторінки без дублювання
+логіки предметної області;</p></li>
+<li><p>зробити «Зберегти поточний сигнал» захищеною наявною дією запису;</p></li>
+<li><p>пояснити, чому прихована кнопка, захищений маршрут і тестовий вхід не захищають кінцеву точку GAS;</p></li>
+<li><p>перевірити, що рефакторинг автентифікації не ламає можливості CP1–CP6.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2><span class="section-number">7.3. </span>Передумови та початковий стан проєкту<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>Початкова точка цієї роботи — <strong>CP6</strong> після ЛР6:</p>
+<ul class="simple">
+<li><p>застосунок є SPA з кількома маршрутами;</p></li>
+<li><p>публічні маршрути <code class="docutils literal notranslate"><span class="pre">/</span></code>, <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code>, <code class="docutils literal notranslate"><span class="pre">/stats</span></code> і маршрут для невідомої адреси працюють;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code> володіє станом світлофора в пам’яті та діями предметної області;</p></li>
+<li><p>автоматичний цикл, ручний режим, лічильники й орієнтація працюють;</p></li>
+<li><p>GAS Web App надає обмежений контракт читання/оновлення;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trafficLightsApi.js</span></code> ізолює логіку обміну даними;</p></li>
+<li><p>явне «Зберегти поточний сигнал» зберігає поточний сигнал у серверному сховищі;</p></li>
+<li><p>стани завантаження, помилки, успішного виконання й недоступної кнопки мають послідовне представлення в інтерфейсі;</p></li>
+<li><p>Tailwind CSS і DaisyUI вже підключені;</p></li>
+<li><p>оболонка застосунку та навігація вже існують.</p></li>
+</ul>
+<p>Новий React-проєкт <strong>не створюйте</strong>. Продовжуйте той самий наскрізний проєкт
+«Світлофор».</p>
+<div class="admonition important">
+<p class="admonition-title">Важливо</p>
+<p>Головна тема ЛР7 — <strong>стан автентифікації + сценарій захищеного доступу</strong>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> не повинен ставати новим власником стану світлофора, а
+<code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code> не повинен зберігати <code class="docutils literal notranslate"><span class="pre">user</span></code>, облікові дані або помилки
+входу.</p>
+</div>
+</section>
+<section id="id4">
+<h2><span class="section-number">7.4. </span>Теоретичний мінімум<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id5">
+<h3><span class="section-number">7.4.1. </span>Автентифікація, авторизація та захист маршруту — не одне й те саме<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>Три поняття часто змішують, хоча вони відповідають на різні запитання.</p>
+<p><strong>Автентифікація</strong> відповідає на запитання:</p>
+<blockquote>
+<div><p>Хто цей користувач?</p>
+</div></blockquote>
+<p>У виробничій системі це може бути перевірка пароля, OAuth/OIDC, ключ доступу (passkey),
+серверна сесія або інший механізм підтвердження особи.</p>
+<p><strong>Авторизація</strong> відповідає на інше запитання:</p>
+<blockquote>
+<div><p>Що вже ідентифікованому користувачу дозволено робити?</p>
+</div></blockquote>
+<p>Авторизація у виробничій системі повинна перевірятися на тому боці, де знаходиться
+захищений ресурс або операція.</p>
+<p><strong>Захист маршруту на клієнтській стороні</strong> відповідає лише на запитання:</p>
+<blockquote>
+<div><p>Який маршрут інтерфейсу зараз показати у браузері?</p>
+</div></blockquote>
+<p>У ЛР7 вхід є <strong>навчальною імітацією автентифікації</strong>: застосунок порівнює введені
+облікові дані із заздалегідь визначеним тестовим набором у вихідному коді клієнтської частини. Тому <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code> і
+умовна навігація формують коректний сценарій застосунку, але не створюють
+межі безпеки для GAS.</p>
+<div class="admonition warning">
+<p class="admonition-title">Попередження</p>
+<p>Не робіть висновок «кнопка прихована, отже API захищений».</p>
+<p>Код клієнтського застосунку і тестові облікові дані доступні у пакеті браузера, а GAS
+<code class="docutils literal notranslate"><span class="pre">/exec</span></code> із ЛР5 не починає перевіряти <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> лише тому, що React UI має
+сторінку входу.</p>
+</div>
+</section>
+<section id="id6">
+<h3><span class="section-number">7.4.2. </span>Стан автентифікації має окремого власника<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>У CP4 <code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code> з’явився тому, що кільком сторінкам потрібен один
+спільний власник стану світлофора.</p>
+<p>Стан автентифікації має іншу відповідальність:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TrafficLightsProvider
+  поточний сигнал
+  фаза
+  лічильники
+  орієнтація
+  автоматичний режим
+  стан серверного запиту
+  дії предметної області
+
+AuthProvider
+  поточний тестовий користувач
+  вхід
+  вихід
+</pre></div>
+</div>
+<p>Ці два контексти не потрібно об’єднувати у «глобальний AppContext». Зручність
+доступу з багатьох компонентів ще не означає, що різні відповідальності повинні
+мати одного власника.</p>
+<p>У дереві застосунку провайдери контексту можуть бути вкладені:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>BrowserRouter
+└── AuthProvider
+    └── TrafficLightsProvider
+        └── App
+            └── Routes
+</pre></div>
+</div>
+<p>Вкладеність тут означає лише область доступу для компонентів-споживачів. Вона не означає,
+що один провайдер контексту має керувати станом іншого.</p>
+</section>
+<section id="user-isauthenticated">
+<h3><span class="section-number">7.4.3. </span><code class="docutils literal notranslate"><span class="pre">user</span></code> зберігає стан автентифікації, <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> — похідне значення<a class="headerlink" href="#user-isauthenticated" title="Link to this heading">#</a></h3>
+<p>Якщо застосунок уже має:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="nx">user</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span>
+</pre></div>
+</div>
+<p>або:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="nx">user</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span>
+</pre></div>
+</div>
+<p>то окремий змінний стан:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">isAuthenticated</span><span class="p">,</span><span class="w"> </span><span class="nx">setIsAuthenticated</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>створює друге незалежне джерело стану.</p>
+<p>Можлива суперечність:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user = { ... }
+isAuthenticated = false
+</pre></div>
+</div>
+<p>Тому для CP7 достатньо:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">setUser</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">isAuthenticated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> обчислюється з <code class="docutils literal notranslate"><span class="pre">user</span></code> і не потребує окремої функції оновлення.</p>
+</section>
+<section id="id7">
+<h3><span class="section-number">7.4.4. </span>Тестові облікові дані — приклад, а не секрет<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>Для базової ЛР7 використайте невеликий заздалегідь визначений набір тестових користувачів у вихідному коді клієнтської частини.
+Наприклад:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">MOCK_USERS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s2">"student"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="s2">"student"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">password</span><span class="o">:</span><span class="w"> </span><span class="s2">"traffic"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Student"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Це <strong>навчальні дані</strong>, а не спосіб безпечно зберігати пароль.</p>
+<p>Після успішного входу до стану автентифікації не потрібно копіювати пароль. Достатньо
+даних користувача, потрібних інтерфейсу:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s2">"student"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Student"</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Таким чином застосунок відрізняє:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>облікові дані для перевірки тестового користувача
+</pre></div>
+</div>
+<p>від:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>поточні дані автентифікованого користувача в інтерфейсі
+</pre></div>
+</div>
+</section>
+<section id="context">
+<h3><span class="section-number">7.4.5. </span>Context описує можливості автентифікації<a class="headerlink" href="#context" title="Link to this heading">#</a></h3>
+<p>Мінімальний набір значень і дій <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user
+isAuthenticated
+login(credentials)
+logout()
+</pre></div>
+</div>
+<p>Стан, специфічний для форми входу, не обов’язково робити глобальним. Наприклад:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>поле імені користувача
+поле пароля
+повідомлення про неправильні облікові дані
+</pre></div>
+</div>
+<p>можуть залишатися локальними у <code class="docutils literal notranslate"><span class="pre">LoginPage</span></code>, бо іншим сторінкам вони не потрібні.</p>
+<p>Контекст зручно читати через власний хук (custom hook):</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">AuthContext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createContext</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">useAuth</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useContext</span><span class="p">(</span><span class="nx">AuthContext</span><span class="p">)</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">context</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"useAuth must be used inside AuthProvider"</span><span class="p">)</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">context</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Ця перевірка не є перевіркою безпеки. Вона лише швидко показує структурну помилку,
+якщо компонент-споживач випадково опинився поза провайдером контексту.</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">7.4.6. </span>Захищений маршрут перевіряє доступ перед показом сторінки<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>Після CP7 контракт маршрутів стає таким:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/                публічний
+/login           публічний
+/traffic-light   публічний
+/stats           публічний
+/control         захищений
+*                резервний маршрут
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">/control</span></code> не вводить нової можливості предметної області. Він групує вже створені раніше
+керуючі можливості:</p>
+<ul class="simple">
+<li><p>ручне керування сигналом;</p></li>
+<li><p>запуск/зупинка автоматичного режиму;</p></li>
+<li><p>керування орієнтацією;</p></li>
+<li><p>явне «Зберегти поточний сигнал».</p></li>
+</ul>
+<p>Публічний <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> може залишитися сторінкою перегляду з поточним станом світлофора,
+а захищений <code class="docutils literal notranslate"><span class="pre">/control</span></code> стає місцем, де цей стан змінюють.</p>
+</section>
+<section id="outlet">
+<h3><span class="section-number">7.4.7. </span><code class="docutils literal notranslate"><span class="pre">Outlet</span></code> дозволяє захистити гілку маршрутів<a class="headerlink" href="#outlet" title="Link to this heading">#</a></h3>
+<p>У декларативному режимі Router захист можна подати як батьківський маршрут без власної сторінки.
+Він або пропускає відповідний дочірній маршрут через <code class="docutils literal notranslate"><span class="pre">Outlet</span></code>, або перенаправляє на <code class="docutils literal notranslate"><span class="pre">/login</span></code>.</p>
+<p>Ідея:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">RequireAuth</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">isAuthenticated</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useAuth</span><span class="p">()</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useLocation</span><span class="p">()</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">isAuthenticated</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Navigate</span>
+<span class="w">        </span><span class="na">to</span><span class="o">=</span><span class="s">"/login"</span>
+<span class="w">        </span><span class="na">replace</span>
+<span class="w">        </span><span class="na">state</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="kr">from</span><span class="o">:</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="p">}}</span>
+<span class="w">      </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">Outlet</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Дерево маршрутів:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">Routes</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">HomePage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/login"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">LoginPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/traffic-light"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">TrafficLightPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/stats"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">StatsPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">RequireAuth</span><span class="w"> </span><span class="p">/&gt;}&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/control"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">ControlPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">Route</span><span class="p">&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"*"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">NotFoundPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Routes</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Тут <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code> не замінює <code class="docutils literal notranslate"><span class="pre">ControlPage</span></code>. Він контролює, чи може відповідний дочірній
+маршрут бути відтвореним у поточному стані автентифікації на клієнтській стороні.</p>
+</section>
+<section id="id9">
+<h3><span class="section-number">7.4.8. </span>Прихований пункт навігації не замінює захист маршруту<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>Умовна навігація потрібна для взаємодії з користувачем:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>стан без входу:
+Головна | Світлофор | Статистика | Увійти
+
+після входу:
+Головна | Світлофор | Статистика | Керування | Вийти
+</pre></div>
+</div>
+<p>Але користувач може вручну ввести <code class="docutils literal notranslate"><span class="pre">/control</span></code> в адресний рядок.</p>
+<p>Тому існують <strong>дві різні перевірки</strong>:</p>
+<ol class="arabic simple">
+<li><p>навігація не пропонує недоречну дію;</p></li>
+<li><p>захист маршруту обробляє прямий URL.</p></li>
+</ol>
+<p>Якщо реалізована лише перша, захищений маршрут фактично не захищений.</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">7.4.9. </span>Початково запитаний маршрут зберігає контекст переходу<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>Уявімо, що користувач, який не увійшов, вводить:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/control
+</pre></div>
+</div>
+<p>Захист маршруту перенаправляє його на <code class="docutils literal notranslate"><span class="pre">/login</span></code>. Після успішного входу логічно повернутися
+не на випадкову сторінку, а туди, куди користувач ішов:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/control
+   ↓ стан без входу
+/login   state.from = /control
+   ↓ успішний вхід
+/control
+</pre></div>
+</div>
+<p>Для цього <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code> передає поточний <code class="docutils literal notranslate"><span class="pre">location</span></code> через стан навігації.
+<code class="docutils literal notranslate"><span class="pre">LoginPage</span></code> читає цей стан після успішного входу.</p>
+<p>Базова ідея:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useLocation</span><span class="p">()</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">navigate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useNavigate</span><span class="p">()</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">location</span><span class="p">.</span><span class="nx">state</span><span class="o">?</span><span class="p">.</span><span class="kr">from</span><span class="o">?</span><span class="p">.</span><span class="nx">pathname</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"/control"</span>
+
+<span class="c1">// після успішного входу</span>
+<span class="nx">navigate</span><span class="p">(</span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">replace</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+</pre></div>
+</div>
+<p>У CP7 початково запитаний маршрут походить із внутрішнього <code class="docutils literal notranslate"><span class="pre">location</span></code> Router, який записав
+наш захист маршруту. Не перетворюйте цю вправу на універсальний механізм URL-перенаправлення.</p>
+</section>
+<section id="replace">
+<h3><span class="section-number">7.4.10. </span>Чому після входу/виходу корисний <code class="docutils literal notranslate"><span class="pre">replace</span></code><a class="headerlink" href="#replace" title="Link to this heading">#</a></h3>
+<p>Звичайна навігація додає новий запис в історію браузера.</p>
+<p>Для сценарію:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/control → /login → /control
+</pre></div>
+</div>
+<p>це не дуже корисно, якщо «Назад» одразу повертає користувача на застарілий крок входу.</p>
+<p>Тому успішний вхід використовує навігацію із заміною запису історії. Вихід також веде на
+публічний <code class="docutils literal notranslate"><span class="pre">/</span></code> із семантикою заміни запису історії.</p>
+<p>Це не функція безпеки. Це коректна поведінка історії для сценарію застосунку.</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">7.4.11. </span>Захищена дія повинна бути наявною можливістю<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<p>ЛР7 не повинна вигадувати нову «адміністративну функцію» лише заради демонстрації автентифікації.</p>
+<p>У CP5 уже є змістовна дія запису:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Зберегти поточний сигнал
+</pre></div>
+</div>
+<p>У CP7 вона стає основною захищеною дією.</p>
+<p>Це вдалий поділ доступу, тому що:</p>
+<ul class="simple">
+<li><p>користувачі без входу можуть бачити поточний стан;</p></li>
+<li><p>користувачі, які увійшли, отримують інтерфейс керування;</p></li>
+<li><p>операція запису вже має життєвий цикл <code class="docutils literal notranslate"><span class="pre">loading</span></code>/<code class="docutils literal notranslate"><span class="pre">success</span></code>/<code class="docutils literal notranslate"><span class="pre">error</span></code>;</p></li>
+<li><p>тема автентифікації не змішується з новим дизайном API.</p></li>
+</ul>
+<p>Важливо: React-інтерфейс може не показувати «Зберегти» користувачу без входу, але кінцева точка GAS із
+ЛР5 від цього не починає перевіряти авторизацію.</p>
+</section>
+<section id="id12">
+<h3><span class="section-number">7.4.12. </span>Збереження автентифікації після перезавантаження не входить до базового варіанта<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>Базовий <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> зберігає <code class="docutils literal notranslate"><span class="pre">user</span></code> тільки в пам’яті React:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>login
+  ↓
+user = {...}
+  ↓
+повне перезавантаження браузера
+  ↓
+user = null
+</pre></div>
+</div>
+<p>Це очікувана поведінка CP7.</p>
+<p>Вона дозволяє зосередитися на володінні станом, захисті маршруту й сценарії доступу без окремої
+теми збереження сесії між перезавантаженнями.</p>
+<p>Як необов’язкове розширення можна зберегти <strong>дані тестового користувача</strong> в <code class="docutils literal notranslate"><span class="pre">localStorage</span></code>, але не
+пароль. Навіть тоді <code class="docutils literal notranslate"><span class="pre">localStorage</span></code> не стає доказом особи: сховище браузера
+можна змінити вручну.</p>
+</section>
+<section id="gas">
+<h3><span class="section-number">7.4.13. </span>Захист у клієнтській частині не захищає кінцеву точку GAS<a class="headerlink" href="#gas" title="Link to this heading">#</a></h3>
+<p>Після ЛР7 існують дві незалежні межі:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AuthProvider
+    ↓
+RequireAuth + умовний інтерфейс
+    ↓
+поведінка доступу в клієнтській частині
+</pre></div>
+</div>
+<p>і:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TrafficLightsProvider
+    ↓
+trafficLightsApi
+    ↓
+GAS / Google Sheet
+</pre></div>
+</div>
+<p>Поточна кінцева точка GAS не отримує сесію/токен від <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> і не перевіряє
+дозвіл на серверній стороні.</p>
+<p>Отже твердження:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>"/control захищено"
+</pre></div>
+</div>
+<p>не означає:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>"кінцеву точку оновлення GAS захищено"
+</pre></div>
+</div>
+<p>Безпека виробничого рівня вимагала б окремої серверної ідентифікації та авторизації
+на серверній стороні. Це окреме серверне завдання, свідомо винесене за основний обсяг ЛР7.</p>
+</section>
+</section>
+<section id="id13">
+<h2><span class="section-number">7.5. </span>Постановка задачі<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<p>Розширте наскрізний застосунок «Світлофор» до <strong>CP7</strong>.</p>
+<p>Після виконання роботи застосунок повинен:</p>
+<ol class="arabic simple">
+<li><p>мати окремий <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>;</p></li>
+<li><p>підтримувати навчальний вхід/вихід;</p></li>
+<li><p>зберігати поточного користувача в <code class="docutils literal notranslate"><span class="pre">user</span></code> як єдиному змінному стані автентифікації;</p></li>
+<li><p>обчислювати <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> як похідне значення;</p></li>
+<li><p>мати публічний <code class="docutils literal notranslate"><span class="pre">/login</span></code>;</p></li>
+<li><p>мати захищений <code class="docutils literal notranslate"><span class="pre">/control</span></code>;</p></li>
+<li><p>перенаправляти прямий перехід до <code class="docutils literal notranslate"><span class="pre">/control</span></code> без входу на <code class="docutils literal notranslate"><span class="pre">/login</span></code>;</p></li>
+<li><p>після успішного входу повертати користувача до початково запитаного маршруту;</p></li>
+<li><p>показувати різну навігацію для стану без входу й після входу;</p></li>
+<li><p>розміщувати наявні можливості керування на <code class="docutils literal notranslate"><span class="pre">/control</span></code>;</p></li>
+<li><p>робити «Зберегти поточний сигнал» доступним у захищеному сценарії керування;</p></li>
+<li><p>після виходу очищати стан автентифікації і переходити на <code class="docutils literal notranslate"><span class="pre">/</span></code>;</p></li>
+<li><p>не очищати стан предметної області світлофора лише через вихід;</p></li>
+<li><p>після повного перезавантаження дозволяти стану автентифікації скинутися до стану без входу;</p></li>
+<li><p>явно відділяти клієнтську політику маршрутів/інтерфейсу від авторизації GAS;</p></li>
+<li><p>зберігати поведінку CP1–CP6.</p></li>
+</ol>
+</section>
+<section id="id14">
+<h2><span class="section-number">7.6. </span>Виконання<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<section id="cp6">
+<h3><span class="section-number">7.6.1. </span>Крок 1. Зафіксуйте початковий стан CP6<a class="headerlink" href="#cp6" title="Link to this heading">#</a></h3>
+<p>Перед рефакторингом автентифікації перевірте застосунок у стані CP6.</p>
+<p>Мінімально підтвердьте:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/</span></code>, <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code>, <code class="docutils literal notranslate"><span class="pre">/stats</span></code> і маршрут для невідомої адреси відкриваються;</p></li>
+<li><p>поточний сигнал видно;</p></li>
+<li><p>ручне керування працює;</p></li>
+<li><p>запуск/зупинка автоматичного режиму працюють;</p></li>
+<li><p>лічильники й орієнтація не зламані;</p></li>
+<li><p>початкове завантаження GAS має коректні стани запиту;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Зберегти</span> <span class="pre">поточний</span> <span class="pre">сигнал</span></code> реально оновлює збережене серверне значення;</p></li>
+<li><p>інтерфейс лишається придатним на вузькій області перегляду.</p></li>
+</ul>
+<p>Запишіть собі, де зараз знаходяться елементи керування. Це важливо, тому що в ЛР7
+ми змінюємо <strong>розміщення за правилами доступу</strong>, а не самі обробники предметної області.</p>
+<p><strong>Перевірка 1:</strong> до змін автентифікації ви можете показати працездатний CP6 і назвати компонент,
+який є власником кожної основної відповідальності.</p>
+</section>
+<section id="id15">
+<h3><span class="section-number">7.6.2. </span>Крок 2. Створіть окремий модуль автентифікації<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<p>Виділіть код автентифікації в окремий модуль або невелику директорію, наприклад:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>src/
+  auth/
+    AuthContext.jsx
+</pre></div>
+</div>
+<p>Точна структура директорій не оцінюється. Оцінюється розділення відповідальності.</p>
+<p>У цьому модулі:</p>
+<ul class="simple">
+<li><p>створіть <code class="docutils literal notranslate"><span class="pre">AuthContext</span></code>;</p></li>
+<li><p>опишіть заздалегідь визначеного тестового користувача;</p></li>
+<li><p>створіть <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>;</p></li>
+<li><p>створіть <code class="docutils literal notranslate"><span class="pre">useAuth()</span></code>.</p></li>
+</ul>
+<p>Не переносіть сюди стан світлофора, функції API або компоненти маршрутів.</p>
+<p><strong>Перевірка 2:</strong> модуль автентифікації можна описати як «дані користувача + стан входу/виходу»,
+не згадуючи сигнал, таймер або стан запиту GAS.</p>
+</section>
+<section id="id16">
+<h3><span class="section-number">7.6.3. </span>Крок 3. Додайте заздалегідь визначеного тестового користувача<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<p>Для базової ЛР7 достатньо одного навчального користувача:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">MOCK_USERS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s2">"student"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="s2">"student"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">password</span><span class="o">:</span><span class="w"> </span><span class="s2">"traffic"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Student"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Ви можете використати інші тестові значення, але вони мають бути очевидно
+навчальними.</p>
+<p>Не використовуйте реальний пароль, ключ API або особисті облікові дані.</p>
+<div class="admonition note">
+<p class="admonition-title">Примітка</p>
+<p>Оскільки тестовий набір міститься у вихідному коді клієнтської частини, його значення не є секретом.
+Не маскуйте цей факт словами «безпечне зберігання пароля».</p>
+</div>
+<p><strong>Перевірка 3:</strong> у репозиторії немає реальних облікових даних; тестового користувача можна
+безпечно показати під час захисту роботи як навчальний приклад.</p>
+</section>
+<section id="authprovider">
+<h3><span class="section-number">7.6.4. </span>Крок 4. Реалізуйте <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code><a class="headerlink" href="#authprovider" title="Link to this heading">#</a></h3>
+<p>Створіть єдине змінне значення стану автентифікації:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">setUser</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">isAuthenticated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span>
+</pre></div>
+</div>
+<p>Реалізуйте <code class="docutils literal notranslate"><span class="pre">login(credentials)</span></code> так, щоб він:</p>
+<ol class="arabic simple">
+<li><p>порівняв <code class="docutils literal notranslate"><span class="pre">username</span></code> і <code class="docutils literal notranslate"><span class="pre">password</span></code> із тестовим набором даних;</p></li>
+<li><p>при невідповідності не змінював <code class="docutils literal notranslate"><span class="pre">user</span></code> і повертав результат помилки;</p></li>
+<li><p>при відповідності записав тільки дані користувача без пароля;</p></li>
+<li><p>повернув результат успішного входу, зручний для <code class="docutils literal notranslate"><span class="pre">LoginPage</span></code>.</p></li>
+</ol>
+<p>Мінімальна форма:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">login</span><span class="p">({</span><span class="w"> </span><span class="nx">username</span><span class="p">,</span><span class="w"> </span><span class="nx">password</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">matchedUser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">MOCK_USERS</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span>
+<span class="w">    </span><span class="p">(</span><span class="nx">candidate</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">      </span><span class="nx">candidate</span><span class="p">.</span><span class="nx">username</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">username</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">candidate</span><span class="p">.</span><span class="nx">password</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">password</span><span class="p">,</span>
+<span class="w">  </span><span class="p">)</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">matchedUser</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nx">setUser</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="nx">matchedUser</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">matchedUser</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span>
+<span class="w">  </span><span class="p">})</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Вихід у базовому варіанті простий:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">logout</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setUser</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Значення провайдера контексту:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">user</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">isAuthenticated</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">login</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">logout</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Не додавайте <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> у <code class="docutils literal notranslate"><span class="pre">useState</span></code>.</p>
+<p>Не зберігайте пароль після успішного входу в <code class="docutils literal notranslate"><span class="pre">user</span></code>.</p>
+<p><strong>Перевірка 4:</strong> після входу у стані React є дані користувача, але немає пароля;
+<code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> змінюється тільки як наслідок зміни <code class="docutils literal notranslate"><span class="pre">user</span></code>.</p>
+</section>
+<section id="useauth">
+<h3><span class="section-number">7.6.5. </span>Крок 5. Додайте <code class="docutils literal notranslate"><span class="pre">useAuth()</span></code><a class="headerlink" href="#useauth" title="Link to this heading">#</a></h3>
+<p>Компоненти-споживачі не повинні напряму повторювати:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="nx">useContext</span><span class="p">(</span><span class="nx">AuthContext</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>у кожному файлі без структурної перевірки.</p>
+<p>Додайте невеликий власний хук:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">useAuth</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useContext</span><span class="p">(</span><span class="nx">AuthContext</span><span class="p">)</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">context</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"useAuth must be used inside AuthProvider"</span><span class="p">)</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">context</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Це дає одну точку імпорту і зрозумілу помилку при неправильному розміщенні в дереві компонентів.</p>
+<p><strong>Перевірка 5:</strong> компонент усередині провайдера контексту отримує контракт автентифікації через
+<code class="docutils literal notranslate"><span class="pre">useAuth()</span></code>, а випадкове використання хука поза провайдером не проходить мовчки.</p>
+</section>
+<section id="id17">
+<h3><span class="section-number">7.6.6. </span>Крок 6. Розмістіть <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> у дереві застосунку<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<p>Збережіть наявні <code class="docutils literal notranslate"><span class="pre">BrowserRouter</span></code>, <code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code> та <code class="docutils literal notranslate"><span class="pre">StrictMode</span></code>.</p>
+<p>Власники стану в CP7:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>BrowserRouter
+└── AuthProvider
+    └── TrafficLightsProvider
+        └── App
+</pre></div>
+</div>
+<p>Конкретний <code class="docutils literal notranslate"><span class="pre">main.jsx</span></code> може мати додаткові компоненти-обгортки, але мають виконуватися дві
+умови:</p>
+<ol class="arabic simple">
+<li><p>сторінки маршрутів і навігація знаходяться всередині <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> не використовує стан світлофора як власний стан автентифікації.</p></li>
+</ol>
+<p>Не створюйте окремий екземпляр провайдера контексту для кожної сторінки.</p>
+<p><strong>Перевірка 6:</strong> перехід між маршрутами не скидає <code class="docutils literal notranslate"><span class="pre">user</span></code>; повне перезавантаження сторінки в базовому варіанті
+може скинути його.</p>
+</section>
+<section id="loginpage">
+<h3><span class="section-number">7.6.7. </span>Крок 7. Створіть <code class="docutils literal notranslate"><span class="pre">LoginPage</span></code><a class="headerlink" href="#loginpage" title="Link to this heading">#</a></h3>
+<p>Додайте публічний маршрут <code class="docutils literal notranslate"><span class="pre">/login</span></code> з формою щонайменше з двома полями:</p>
+<ul class="simple">
+<li><p>ім’я користувача;</p></li>
+<li><p>пароль.</p></li>
+</ul>
+<p>Використовуйте справжні підписи, а не лише підказки-заповнювачі.</p>
+<p>Каркас:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">form</span><span class="w"> </span><span class="na">onSubmit</span><span class="o">=</span><span class="p">{</span><span class="nx">handleSubmit</span><span class="p">}</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card bg-base-100 shadow-sm"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"card-body gap-4"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">fieldset</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"fieldset"</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">legend</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"fieldset-legend"</span><span class="p">&gt;</span><span class="nx">Вхід</span><span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">label</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"label"</span><span class="w"> </span><span class="na">htmlFor</span><span class="o">=</span><span class="s">"username"</span><span class="p">&gt;</span><span class="nx">Ім</span>'<span class="nx">я</span><span class="w"> </span><span class="nx">користувача</span><span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">input</span>
+<span class="w">        </span><span class="na">id</span><span class="o">=</span><span class="s">"username"</span>
+<span class="w">        </span><span class="na">className</span><span class="o">=</span><span class="s">"input w-full"</span>
+<span class="w">        </span><span class="na">name</span><span class="o">=</span><span class="s">"username"</span>
+<span class="w">        </span><span class="na">autoComplete</span><span class="o">=</span><span class="s">"username"</span>
+<span class="w">      </span><span class="p">/&gt;</span>
+
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">label</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"label"</span><span class="w"> </span><span class="na">htmlFor</span><span class="o">=</span><span class="s">"password"</span><span class="p">&gt;</span><span class="nx">Пароль</span><span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">input</span>
+<span class="w">        </span><span class="na">id</span><span class="o">=</span><span class="s">"password"</span>
+<span class="w">        </span><span class="na">className</span><span class="o">=</span><span class="s">"input w-full"</span>
+<span class="w">        </span><span class="na">type</span><span class="o">=</span><span class="s">"password"</span>
+<span class="w">        </span><span class="na">name</span><span class="o">=</span><span class="s">"password"</span>
+<span class="w">        </span><span class="na">autoComplete</span><span class="o">=</span><span class="s">"current-password"</span>
+<span class="w">      </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn-primary"</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="nx">Увійти</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Фрагмент показує структуру представлення, а не повну реалізацію стану.</p>
+<p>Збережіть ім’я користувача/пароль як <strong>локальний стан форми</strong> у <code class="docutils literal notranslate"><span class="pre">LoginPage</span></code>.</p>
+<p><strong>Перевірка 7:</strong> форма придатна для клавіатури, поля мають підписи, поле пароля має
+<code class="docutils literal notranslate"><span class="pre">type=&quot;password&quot;</span></code>, а надсилання форми не спричиняє перезавантаження сторінки браузера.</p>
+</section>
+<section id="id18">
+<h3><span class="section-number">7.6.8. </span>Крок 8. Обробіть неправильні облікові дані як локальний стан інтерфейсу<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<p>Вхід може бути відхилений. Це не серверний запит у базовому CP7, але інтерфейс усе одно має
+дати зрозумілий зворотний зв’язок.</p>
+<p>При невдалому <code class="docutils literal notranslate"><span class="pre">login(...)</span></code> покажіть, наприклад:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"alert alert-error"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span><span class="nx">Неправильне</span><span class="w"> </span><span class="nx">ім</span>'<span class="nx">я</span><span class="w"> </span><span class="nx">користувача</span><span class="w"> </span><span class="nx">або</span><span class="w"> </span><span class="nx">пароль</span><span class="p">.&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Під час наступної спроби надсилання попередню помилку варто очистити перед новою
+перевіркою.</p>
+<p>Не записуйте помилку форми до <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>, якщо вона потрібна тільки цій сторінці.</p>
+<p><strong>Перевірка 8:</strong> неправильні облікові дані залишають користувача без входу, маршрут не
+змінюється, а інтерфейс пояснює причину помилки.</p>
+</section>
+<section id="requireauth">
+<h3><span class="section-number">7.6.9. </span>Крок 9. Створіть <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code><a class="headerlink" href="#requireauth" title="Link to this heading">#</a></h3>
+<p>Додайте захист маршруту, який читає <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> і поточний <code class="docutils literal notranslate"><span class="pre">location</span></code>.</p>
+<p>Каркас:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Navigate</span><span class="p">,</span><span class="w"> </span><span class="nx">Outlet</span><span class="p">,</span><span class="w"> </span><span class="nx">useLocation</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"react-router"</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">RequireAuth</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">isAuthenticated</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useAuth</span><span class="p">()</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useLocation</span><span class="p">()</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">isAuthenticated</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Navigate</span>
+<span class="w">        </span><span class="na">to</span><span class="o">=</span><span class="s">"/login"</span>
+<span class="w">        </span><span class="na">replace</span>
+<span class="w">        </span><span class="na">state</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="kr">from</span><span class="o">:</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="p">}}</span>
+<span class="w">      </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">Outlet</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">state.from</span></code> тут потрібен не для безпеки, а для сценарію повернення до початково запитаного маршруту.</p>
+<p><strong>Перевірка 9:</strong> у стані без входу ручне введення <code class="docutils literal notranslate"><span class="pre">/control</span></code> не показує інтерфейс керування
+навіть на мить як доступну сторінку, а переводить на <code class="docutils literal notranslate"><span class="pre">/login</span></code>.</p>
+</section>
+<section id="control">
+<h3><span class="section-number">7.6.10. </span>Крок 10. Додайте захищений <code class="docutils literal notranslate"><span class="pre">/control</span></code><a class="headerlink" href="#control" title="Link to this heading">#</a></h3>
+<p>Розширте дерево маршрутів без переходу на інший режим Router:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">Routes</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">HomePage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/login"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">LoginPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/traffic-light"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">TrafficLightPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/stats"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">StatsPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">RequireAuth</span><span class="w"> </span><span class="p">/&gt;}&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/control"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">ControlPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">Route</span><span class="p">&gt;</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"*"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">NotFoundPage</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Routes</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Не робіть <code class="docutils literal notranslate"><span class="pre">/control</span></code> копією всього застосунку.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ControlPage</span></code> має бути інтеграційною сторінкою для наявних елементів керування предметної області.</p>
+<p><strong>Перевірка 10:</strong> публічні маршрути залишилися публічними, а <code class="docutils literal notranslate"><span class="pre">/control</span></code> має окрему
+межу доступу.</p>
+</section>
+<section id="id19">
+<h3><span class="section-number">7.6.11. </span>Крок 11. Перенесіть інтерфейс керування, а не логіку предметної області<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<p>До <code class="docutils literal notranslate"><span class="pre">/control</span></code> перенесіть представлення/інтеграцію для вже наявних можливостей:</p>
+<ul class="simple">
+<li><p>ручний вибір сигналу;</p></li>
+<li><p>запуск/зупинка автоматичного режиму;</p></li>
+<li><p>керування орієнтацією;</p></li>
+<li><p>«Зберегти поточний сигнал».</p></li>
+</ul>
+<p>Не дублюйте обробники подій у <code class="docutils literal notranslate"><span class="pre">ControlPage</span></code>.</p>
+<p>Правильна схема залежностей:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ControlPage
+    ↓ useTrafficLights()
+TrafficLightsProvider
+    ↓
+наявні дії предметної області + дія збереження на сервері
+</pre></div>
+</div>
+<p>Небажаний варіант:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TrafficLightPage має обробник A
+ControlPage має скопійований обробник A2
+</pre></div>
+</div>
+<p>Після рефакторингу публічний <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> може показувати візуалізацію/поточний
+стан без панелі керування.</p>
+<p><strong>Перевірка 11:</strong> зміна сигналу з <code class="docutils literal notranslate"><span class="pre">/control</span></code> одразу відображається на
+<code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code>, бо обидві сторінки працюють з тим самим
+<code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code>, а не з копіями стану.</p>
+</section>
+<section id="id20">
+<h3><span class="section-number">7.6.12. </span>Крок 12. Зробіть «Зберегти поточний сигнал» захищеною наявною дією<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Зберегти</span> <span class="pre">поточний</span> <span class="pre">сигнал</span></code> уже реалізований у CP5. Не переписуйте логіку мережевого обміну цієї дії
+заради автентифікації.</p>
+<p>У базовому CP7 ця дія доступна через захищений <code class="docutils literal notranslate"><span class="pre">/control</span></code>.</p>
+<p>Збережіть якість взаємодії CP6:</p>
+<ul class="simple">
+<li><p>під час збереження кнопка недоступна;</p></li>
+<li><p>видно повідомлення про успіх;</p></li>
+<li><p>видно повідомлення про помилку;</p></li>
+<li><p>«Повторити»/повторна дія не створює незрозумілого стану;</p></li>
+<li><p>кнопка має зрозумілий текстовий підпис.</p></li>
+</ul>
+<p>Якщо ви залишаєте будь-яку підказку про збереження на публічній сторінці, вона не повинна
+виконувати запис для користувача без входу. Краще пояснити:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Увійдіть, щоб змінювати збережений серверний стан.
+</pre></div>
+</div>
+<p><strong>Перевірка 12:</strong> інтерфейс без входу не дає виконати збереження через сценарій застосунку;
+після входу збереження працює так само, як у CP5/CP6.</p>
+</section>
+<section id="id21">
+<h3><span class="section-number">7.6.13. </span>Крок 13. Реалізуйте повернення до початково запитаного маршруту після входу<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
+<p>У <code class="docutils literal notranslate"><span class="pre">LoginPage</span></code> прочитайте стан <code class="docutils literal notranslate"><span class="pre">location</span></code>, переданий <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code>:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useLocation</span><span class="p">()</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">navigate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useNavigate</span><span class="p">()</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">location</span><span class="p">.</span><span class="nx">state</span><span class="o">?</span><span class="p">.</span><span class="kr">from</span><span class="o">?</span><span class="p">.</span><span class="nx">pathname</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"/control"</span>
+</pre></div>
+</div>
+<p>Під час надсилання форми:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">handleSubmit</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">event</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">()</span>
+<span class="w">  </span><span class="nx">setError</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">login</span><span class="p">({</span><span class="w"> </span><span class="nx">username</span><span class="p">,</span><span class="w"> </span><span class="nx">password</span><span class="w"> </span><span class="p">})</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">success</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setError</span><span class="p">(</span><span class="s2">"Неправильне ім'я користувача або пароль."</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nx">navigate</span><span class="p">(</span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">replace</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>У цьому базовому сценарії <code class="docutils literal notranslate"><span class="pre">from</span></code> походить від нашого внутрішнього захисту маршруту. Не додавайте
+довільну URL-адресу перенаправлення з рядка запиту або зовнішніх вхідних даних.</p>
+<p>Перевірте два сценарії окремо:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A. /control → /login → успішний вхід → /control
+B. /login напряму → успішний вхід → /control
+</pre></div>
+</div>
+<p><strong>Перевірка 13:</strong> обидва сценарії працюють, а кнопка «Назад» у браузері після успішного
+входу не повертає на застарілий крок входу.</p>
+</section>
+<section id="id22">
+<h3><span class="section-number">7.6.14. </span>Крок 14. Зробіть навігацію залежною від стану автентифікації<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
+<p>Оболонка застосунку вже існує з ЛР6. Не створюйте другу панель навігації для автентифікації.</p>
+<p>Для стану без входу показуйте:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Home | Світлофор | Статистика | Увійти
+</pre></div>
+</div>
+<p>Для стану після входу:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Home | Світлофор | Статистика | Керування | Вийти
+</pre></div>
+</div>
+<p>У компоненті навігації використайте <code class="docutils literal notranslate"><span class="pre">useAuth()</span></code>.</p>
+<p>В інтерфейсі після входу доречно також показати дані користувача, наприклад:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"text-sm"</span><span class="p">&gt;{</span><span class="nx">user</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Не показуйте пароль.</p>
+<div class="admonition important">
+<p class="admonition-title">Важливо</p>
+<p>Умовна навігація — це частина взаємодії з користувачем. Прямий URL <code class="docutils literal notranslate"><span class="pre">/control</span></code> усе одно повинен
+контролювати <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code>.</p>
+</div>
+<p><strong>Перевірка 14:</strong> посилання <code class="docutils literal notranslate"><span class="pre">Керування</span></code> немає у навігації без входу, але навіть
+ручний URL не обходить захист маршруту.</p>
+</section>
+<section id="id23">
+<h3><span class="section-number">7.6.15. </span>Крок 15. Реалізуйте сценарій виходу<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<p>Кнопка «Вийти» повинна:</p>
+<ol class="arabic simple">
+<li><p>викликати <code class="docutils literal notranslate"><span class="pre">logout()</span></code>;</p></li>
+<li><p>перейти на <code class="docutils literal notranslate"><span class="pre">/</span></code>;</p></li>
+<li><p>використати навігацію із заміною запису історії;</p></li>
+<li><p>не очищати стан предметної області світлофора лише через вихід.</p></li>
+</ol>
+<p>Один із можливих обробників події:</p>
+<div class="highlight-jsx notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">handleLogout</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">logout</span><span class="p">()</span>
+<span class="w">  </span><span class="nx">navigate</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">replace</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Після виходу спробуйте вручну відкрити <code class="docutils literal notranslate"><span class="pre">/control</span></code> ще раз.</p>
+<p><strong>Перевірка 15:</strong> сторінка керування знову перенаправляє на <code class="docutils literal notranslate"><span class="pre">/login</span></code>, а публічний
+стан світлофора не отримує штучного скидання через життєвий цикл автентифікації.</p>
+</section>
+<section id="id24">
+<h3><span class="section-number">7.6.16. </span>Крок 16. Перевірте семантику перезавантаження<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<p>Увійдіть і відкрийте <code class="docutils literal notranslate"><span class="pre">/control</span></code>, після чого повністю перезавантажте браузер.</p>
+<p>Для базового CP7 очікувано:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AuthProvider монтується знову
+→ початковий стан user = null
+→ /control захищений
+→ /login
+</pre></div>
+</div>
+<p>Не виправляйте це автоматично через <code class="docutils literal notranslate"><span class="pre">localStorage</span></code>, якщо не виконуєте необов’язкове
+частину.</p>
+<p>Це важлива частина завдання: ви повинні розуміти, <strong>де живе стан і як довго</strong>.</p>
+<p><strong>Перевірка 16:</strong> ви можете пояснити, чому навігація маршрутами не скидає стан
+автентифікації, а повне перезавантаження скидає.</p>
+</section>
+<section id="id25">
+<h3><span class="section-number">7.6.17. </span>Крок 17. Перевірте межу безпеки окремо від інтерфейсу<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<p>Відкрийте вихідний код і знайдіть тестові облікові дані. Вони видимі — це очікувано.</p>
+<p>Потім дайте відповіді на три запитання:</p>
+<ol class="arabic simple">
+<li><p>Чи може користувач без входу побачити <code class="docutils literal notranslate"><span class="pre">/control</span></code> через звичайну маршрутизацію React? — Ні.</p></li>
+<li><p>Чи є тестовий пароль секретом? — Ні.</p></li>
+<li><p>Чи почав GAS <code class="docutils literal notranslate"><span class="pre">/exec</span></code> перевіряти <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>? — Ні.</p></li>
+</ol>
+<p>Не додавайте приховані заголовки, фіктивні токени або випадкові рядки, щоб створити
+враження захищеного API. Це не перетворить стан клієнтської частини на повноваження сервера.</p>
+<p><strong>Перевірка 17:</strong> ви можете одним реченням сформулювати:</p>
+<blockquote>
+<div><p>Захист маршруту керує клієнтським сценарієм застосунку; серверна авторизація у
+цій лабораторній не реалізується.</p>
+</div></blockquote>
+</section>
+<section id="cp1cp6">
+<h3><span class="section-number">7.6.18. </span>Крок 18. Проведіть регресійну перевірку CP1–CP6<a class="headerlink" href="#cp1cp6" title="Link to this heading">#</a></h3>
+<p>Рефакторинг автентифікації не повинен ламати попередні контрольні точки.</p>
+<p>Перевірте щонайменше:</p>
+<ul class="simple">
+<li><p>повторно використовувану композицію <code class="docutils literal notranslate"><span class="pre">Light</span></code> / <code class="docutils literal notranslate"><span class="pre">TrafficLights</span></code>;</p></li>
+<li><p>поведінку ручного сигналу;</p></li>
+<li><p>лічильники;</p></li>
+<li><p>орієнтацію;</p></li>
+<li><p>автоматичний цикл і очищення таймера;</p></li>
+<li><p>навігацію маршрутами;</p></li>
+<li><p>спільний стан між <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code>, <code class="docutils literal notranslate"><span class="pre">/stats</span></code>, <code class="docutils literal notranslate"><span class="pre">/control</span></code>;</p></li>
+<li><p>початкове завантаження GAS;</p></li>
+<li><p>явне збереження після входу;</p></li>
+<li><p>зворотний зв’язок для станів завантаження, помилки, успішного виконання та недоступної кнопки;</p></li>
+<li><p>вузьку область перегляду;</p></li>
+<li><p>доступ із клавіатури до форми входу й основних дій.</p></li>
+</ul>
+<p>Особливо перевірте перехід:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>після входу: /control
+→ запустити автоматичний режим
+→ перейти до /stats
+→ повернутися до /control
+</pre></div>
+</div>
+<p>Таймер не повинен створюватися заново як незалежний екземпляр лише через
+навігацію маршрутами.</p>
+<p><strong>Перевірка 18:</strong> CP7 додає шар автентифікації/доступу, але не переписує життєвий цикл предметної області
+CP1–CP6.</p>
+</section>
+</section>
+<section id="id26">
+<h2><span class="section-number">7.7. </span>Контрольні точки виконання<a class="headerlink" href="#id26" title="Link to this heading">#</a></h2>
+<p>Перед завершенням ЛР7 покажіть викладачу такі проміжні результати.</p>
+<section id="a">
+<h3><span class="section-number">7.7.1. </span>Контрольна точка A — володіння станом автентифікації<a class="headerlink" href="#a" title="Link to this heading">#</a></h3>
+<p>Покажіть:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> окремо від <code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">user</span></code> як єдине змінне значення стану автентифікації;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> як похідне значення;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">login()</span></code> і <code class="docutils literal notranslate"><span class="pre">logout()</span></code>;</p></li>
+<li><p>відсутність пароля у поточному <code class="docutils literal notranslate"><span class="pre">user</span></code> після входу.</p></li>
+</ul>
+<p>Ви повинні пояснити, чому стан автентифікації не додано до Context світлофора.</p>
+</section>
+<section id="b">
+<h3><span class="section-number">7.7.2. </span>Контрольна точка B — захист від прямого переходу до маршруту<a class="headerlink" href="#b" title="Link to this heading">#</a></h3>
+<p>У стані без входу введіть <code class="docutils literal notranslate"><span class="pre">/control</span></code> вручну в адресний рядок.</p>
+<p>Очікуваний сценарій:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/control → /login
+</pre></div>
+</div>
+<p>Після правильних тестових облікових даних:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/login → /control
+</pre></div>
+</div>
+<p>Покажіть, що це працює не тільки через навігаційні посилання.</p>
+</section>
+<section id="c">
+<h3><span class="section-number">7.7.3. </span>Контрольна точка C — умовна навігація<a class="headerlink" href="#c" title="Link to this heading">#</a></h3>
+<p>Порівняйте панель навігації до і після входу.</p>
+<p>Користувач без входу не бачить <code class="docutils literal notranslate"><span class="pre">Керування</span></code> і бачить <code class="docutils literal notranslate"><span class="pre">Увійти</span></code>.
+Користувач після входу бачить <code class="docutils literal notranslate"><span class="pre">Керування</span></code>, дані користувача і <code class="docutils literal notranslate"><span class="pre">Вийти</span></code>.</p>
+<p>Поясніть, чому це поведінка інтерфейсу, а не межа безпеки.</p>
+</section>
+<section id="d">
+<h3><span class="section-number">7.7.4. </span>Контрольна точка D — захищена наявна дія запису<a class="headerlink" href="#d" title="Link to this heading">#</a></h3>
+<p>На <code class="docutils literal notranslate"><span class="pre">/control</span></code> виконайте <code class="docutils literal notranslate"><span class="pre">Зберегти</span> <span class="pre">поточний</span> <span class="pre">сигнал</span></code>.</p>
+<p>Покажіть:</p>
+<ul class="simple">
+<li><p>стан виконання запиту;</p></li>
+<li><p>підтвердження сервера або повідомлення про успіх;</p></li>
+<li><p>збережений сигнал після перезавантаження/повторного GET-запиту;</p></li>
+<li><p>відсутність дії збереження у звичайному сценарії без входу.</p></li>
+</ul>
+<p>Після цього поясніть, чому сама кінцева точка GAS усе ще не має
+серверної авторизації виробничого рівня.</p>
+</section>
+<section id="e">
+<h3><span class="section-number">7.7.5. </span>Контрольна точка E — вихід і перезавантаження<a class="headerlink" href="#e" title="Link to this heading">#</a></h3>
+<p>Покажіть окремо:</p>
+<ol class="arabic simple">
+<li><p>вихід → <code class="docutils literal notranslate"><span class="pre">/</span></code> → <code class="docutils literal notranslate"><span class="pre">/control</span></code> перенаправляє на <code class="docutils literal notranslate"><span class="pre">/login</span></code>;</p></li>
+<li><p>вхід → <code class="docutils literal notranslate"><span class="pre">/control</span></code> → повне перезавантаження → базовий стан без входу → <code class="docutils literal notranslate"><span class="pre">/login</span></code>.</p></li>
+</ol>
+<p>Поясніть різницю між навігацією маршрутами і перезавантаженням щодо часу життя стану React.</p>
+</section>
+</section>
+<section id="id27">
+<h2><span class="section-number">7.8. </span>Самоперевірка<a class="headerlink" href="#id27" title="Link to this heading">#</a></h2>
+<p>Перед здачею дайте відповідь на кожне запитання.</p>
+<ol class="arabic simple">
+<li><p>Яке значення зберігає стан автентифікації і чому саме <code class="docutils literal notranslate"><span class="pre">user</span></code>?</p></li>
+<li><p>Чому <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> не потрібно зберігати окремим <code class="docutils literal notranslate"><span class="pre">useState</span></code>?</p></li>
+<li><p>Які дані з тестового набору переходять до поточного <code class="docutils literal notranslate"><span class="pre">user</span></code>, а які ні?</p></li>
+<li><p>Чому помилка форми входу може залишатися локальним станом?</p></li>
+<li><p>Навіщо <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> окремий від <code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code>?</p></li>
+<li><p>Що робить <code class="docutils literal notranslate"><span class="pre">Outlet</span></code> у <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code>?</p></li>
+<li><p>Чому умовна навігація не замінює захист маршруту?</p></li>
+<li><p>Що станеться, якщо користувач без входу введе <code class="docutils literal notranslate"><span class="pre">/control</span></code> вручну?</p></li>
+<li><p>Для чого <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code> передає <code class="docutils literal notranslate"><span class="pre">state.from</span></code>?</p></li>
+<li><p>Чому після успішного входу використовується навігація із заміною запису історії?</p></li>
+<li><p>Яка наявна дія стала захищеною у CP7?</p></li>
+<li><p>Чому <code class="docutils literal notranslate"><span class="pre">ControlPage</span></code> не повинна дублювати обробники подій світлофора?</p></li>
+<li><p>Що відбувається зі станом автентифікації після повного перезавантаження у базовому CP7?</p></li>
+<li><p>Чому тестовий пароль у вихідному коді клієнтської частини не можна вважати секретом?</p></li>
+<li><p>Чи захищає <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code> GAS <code class="docutils literal notranslate"><span class="pre">/exec</span></code>? Чому?</p></li>
+<li><p>Де мала б виконуватися авторизація виробничого рівня для серверного запису?</p></li>
+<li><p>Чому вихід не повинен автоматично очищати стан предметної області світлофора?</p></li>
+<li><p>Які можливості CP1–CP6 ви перевірили після рефакторингу автентифікації?</p></li>
+</ol>
+<p>Якщо на будь-яке запитання відповідь зводиться до «так було у прикладі»,
+поверніться до відповідного кроку і поясніть відповідальність власними словами.</p>
+</section>
+<section id="id28">
+<h2><span class="section-number">7.9. </span>Критерії приймання<a class="headerlink" href="#id28" title="Link to this heading">#</a></h2>
+<p>ЛР7 приймається, якщо виконані всі обов’язкові критерії.</p>
+<section id="id29">
+<h3><span class="section-number">7.9.1. </span>Модель автентифікації<a class="headerlink" href="#id29" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>[ ] Є окремий <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>.</p></li>
+<li><p>[ ] Єдине змінне значення стану автентифікації — <code class="docutils literal notranslate"><span class="pre">user</span></code>.</p></li>
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> є похідним значенням, а не незалежним змінним станом.</p></li>
+<li><p>[ ] Вхід використовує заздалегідь визначеного тестового користувача.</p></li>
+<li><p>[ ] Після входу поточний <code class="docutils literal notranslate"><span class="pre">user</span></code> не містить пароля.</p></li>
+<li><p>[ ] Вихід очищає стан автентифікації.</p></li>
+</ul>
+</section>
+<section id="id30">
+<h3><span class="section-number">7.9.2. </span>Маршрутизація<a class="headerlink" href="#id30" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">/login</span></code> є публічним маршрутом.</p></li>
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">/control</span></code> є захищеним маршрутом.</p></li>
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code> використовує захист від прямого переходу, а не тільки приховане посилання.</p></li>
+<li><p>[ ] Прямий перехід до <code class="docutils literal notranslate"><span class="pre">/control</span></code> без входу переводить на <code class="docutils literal notranslate"><span class="pre">/login</span></code>.</p></li>
+<li><p>[ ] Початково запитаний маршрут зберігається через стан маршрутизатора.</p></li>
+<li><p>[ ] Успішний вхід повертає користувача до початково запитаного маршруту.</p></li>
+<li><p>[ ] Прямий вхід без початково запитаного маршруту переходить на <code class="docutils literal notranslate"><span class="pre">/control</span></code>.</p></li>
+<li><p>[ ] Навігація під час входу/виходу коректно замінює запис історії.</p></li>
+</ul>
+</section>
+<section id="id31">
+<h3><span class="section-number">7.9.3. </span>Інтерфейс доступу<a class="headerlink" href="#id31" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>[ ] Навігація відрізняється для стану без входу й після входу.</p></li>
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">/control</span></code> групує наявні можливості керування.</p></li>
+<li><p>[ ] «Зберегти поточний сигнал» доступне у захищеному сценарії керування.</p></li>
+<li><p>[ ] Публічний <code class="docutils literal notranslate"><span class="pre">/traffic-light</span></code> не обходить політику захищеного збереження.</p></li>
+<li><p>[ ] Помилки входу мають зрозумілий зворотний зв’язок інтерфейсу.</p></li>
+<li><p>[ ] Форма входу має підписи й елементи керування, придатні для клавіатури.</p></li>
+</ul>
+</section>
+<section id="id32">
+<h3><span class="section-number">7.9.4. </span>Межі стану<a class="headerlink" href="#id32" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> не володіє станом предметної області світлофора.</p></li>
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">TrafficLightsProvider</span></code> не володіє обліковими даними/помилками входу.</p></li>
+<li><p>[ ] Навігація маршрутами не створює новий незалежний екземпляр провайдера автентифікації.</p></li>
+<li><p>[ ] Вихід не робить необґрунтованого скидання стану світлофора.</p></li>
+<li><p>[ ] Повне перезавантаження може скинути стан автентифікації у базовій реалізації.</p></li>
+</ul>
+</section>
+<section id="id33">
+<h3><span class="section-number">7.9.5. </span>Розуміння меж безпеки<a class="headerlink" href="#id33" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>[ ] Студент прямо пояснює, що тестові облікові дані не є секретом.</p></li>
+<li><p>[ ] Студент прямо пояснює, що захист маршруту є поведінкою клієнтської сторони.</p></li>
+<li><p>[ ] Студент не стверджує, що CP7 захищає GAS <code class="docutils literal notranslate"><span class="pre">/exec</span></code>.</p></li>
+<li><p>[ ] Не додані фіктивні токени/заголовки, які імітують авторизацію виробничого рівня.</p></li>
+</ul>
+</section>
+<section id="id34">
+<h3><span class="section-number">7.9.6. </span>Регресійна перевірка<a class="headerlink" href="#id34" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>[ ] Можливості CP1–CP6 після рефакторингу працюють.</p></li>
+<li><p>[ ] Життєвий цикл автоматичного таймера не ламається навігацією маршрутами.</p></li>
+<li><p>[ ] Початкове завантаження GAS і явне збереження після входу працюють.</p></li>
+<li><p>[ ] У CP6 не погіршилося представлення станів завантаження, помилки, успішного виконання та недоступної кнопки.</p></li>
+<li><p>[ ] Вузьку область перегляду і взаємодію з клавіатури перевірено.</p></li>
+</ul>
+</section>
+</section>
+<section id="id35">
+<h2><span class="section-number">7.10. </span>Додаткове завдання<a class="headerlink" href="#id35" title="Link to this heading">#</a></h2>
+<p>Реалізуйте <strong>необов’язкове збереження стану автентифікації</strong> через <code class="docutils literal notranslate"><span class="pre">localStorage</span></code>.</p>
+<p>Обмеження:</p>
+<ul class="simple">
+<li><p>зберігайте тільки дані тестового користувача, потрібні інтерфейсу;</p></li>
+<li><p><strong>не зберігайте пароль</strong>;</p></li>
+<li><p>відновлюйте дані користувача під час початкової ініціалізації стану <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code>;</p></li>
+<li><p>вихід повинен видаляти збережені дані користувача;</p></li>
+<li><p>обробіть відсутнє або пошкоджене значення сховища без аварійного завершення;</p></li>
+<li><p>поясніть, що <code class="docutils literal notranslate"><span class="pre">localStorage</span></code> можна змінити вручну і він не доводить особу користувача.</p></li>
+</ul>
+<p>Після виконання порівняйте два життєві цикли:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>базовий варіант:
+вхід → перезавантаження → стан без входу
+
+необов'язкове збереження:
+вхід → перезавантаження → дані тестового користувача відновлено
+</pre></div>
+</div>
+<p>Не називайте другий варіант «безпечнішою авторизацією». Це лише збереження
+демонстраційного стану клієнтської частини.</p>
+</section>
+<section id="id36">
+<h2><span class="section-number">7.11. </span>Поза основним обсягом ЛР7<a class="headerlink" href="#id36" title="Link to this heading">#</a></h2>
+<p>У цій роботі не потрібно додавати:</p>
+<ul class="simple">
+<li><p>кінцеву точку входу GAS;</p></li>
+<li><p>реальну базу даних користувачів;</p></li>
+<li><p>реєстрацію користувачів;</p></li>
+<li><p>хешування паролів;</p></li>
+<li><p>скидання пароля;</p></li>
+<li><p>підтвердження електронної пошти;</p></li>
+<li><p>JWT;</p></li>
+<li><p>токени доступу/оновлення;</p></li>
+<li><p>OAuth або OIDC;</p></li>
+<li><p>Google Sign-In;</p></li>
+<li><p>матрицю ролей і дозволів;</p></li>
+<li><p>керування сесіями виробничого рівня;</p></li>
+<li><p>серверну авторизацію;</p></li>
+<li><p>захист кінцевої точки GAS через тестовий стан клієнтської частини;</p></li>
+<li><p>обов’язкове збереження стану автентифікації в <code class="docutils literal notranslate"><span class="pre">localStorage</span></code>;</p></li>
+<li><p>безпеку через приховану константу JavaScript;</p></li>
+<li><p>новий серверний фреймворк;</p></li>
+<li><p>поведінку залікового F1-завдання.</p></li>
+</ul>
+<p>Ці теми можуть бути окремими наступними навчальними блоками. Вони не повинні
+маскувати головний результат CP7: ви маєте розуміти володіння станом автентифікації,
+сценарій захищеного маршруту і межу клієнтської політики доступу.</p>
+</section>
+<section id="id37">
+<h2><span class="section-number">7.12. </span>Результат<a class="headerlink" href="#id37" title="Link to this heading">#</a></h2>
+<p>Після ЛР7 наскрізний проєкт досягає <strong>CP7</strong>.</p>
+<p>Застосунок тепер має дві чітко розділені спільні відповідальності:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AuthProvider
+  → дані тестового користувача
+  → вхід/вихід
+  → доступ до захищеного маршруту
+  → умовна навігація
+
+TrafficLightsProvider
+  → стан предметної області світлофора
+  → життєвий цикл таймера
+  → лічильники/орієнтація
+  → сценарій збереження через GAS
+</pre></div>
+</div>
+<p>Користувачі без входу можуть переглядати стан застосунку через публічні маршрути, а
+тестовий користувач після входу отримує захищений <code class="docutils literal notranslate"><span class="pre">/control</span></code> для наявних керуючих дій,
+включно із <code class="docutils literal notranslate"><span class="pre">Зберегти</span> <span class="pre">поточний</span> <span class="pre">сигнал</span></code>.</p>
+<p>Водночас CP7 свідомо <strong>не створює межі безпеки виробничого рівня</strong>: захист у клієнтській частині
+керує сценарієм застосунку в браузері, а GAS <code class="docutils literal notranslate"><span class="pre">/exec</span></code> із ЛР5 не отримує серверної
+авторизації автоматично.</p>
+<p>Це завершальна лабораторна робота основного практикуму. Наступний етап —
+інтеграційна залікова робота, де вже набуті можливості використовуються разом
+без введення нової великої технологічної теми.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../lab06/index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">попередній</p>
+        <p class="prev-next-title"><span class="section-number">6. </span>Лабораторна робота №6. Система інтерфейсу та якість взаємодії</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../assessment/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">наступний</p>
+        <p class="prev-next-title"><span class="section-number">8. </span>Залікова робота: «Сторінка “Світлофор F1”»</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Зміст
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">7.1. Мета роботи</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">7.2. Результати навчання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">7.3. Передумови та початковий стан проєкту</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">7.4. Теоретичний мінімум</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">7.4.1. Автентифікація, авторизація та захист маршруту — не одне й те саме</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">7.4.2. Стан автентифікації має окремого власника</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#user-isauthenticated">7.4.3. <code class="docutils literal notranslate"><span class="pre">user</span></code> зберігає стан автентифікації, <code class="docutils literal notranslate"><span class="pre">isAuthenticated</span></code> — похідне значення</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">7.4.4. Тестові облікові дані — приклад, а не секрет</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#context">7.4.5. Context описує можливості автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">7.4.6. Захищений маршрут перевіряє доступ перед показом сторінки</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#outlet">7.4.7. <code class="docutils literal notranslate"><span class="pre">Outlet</span></code> дозволяє захистити гілку маршрутів</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">7.4.8. Прихований пункт навігації не замінює захист маршруту</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">7.4.9. Початково запитаний маршрут зберігає контекст переходу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#replace">7.4.10. Чому після входу/виходу корисний <code class="docutils literal notranslate"><span class="pre">replace</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">7.4.11. Захищена дія повинна бути наявною можливістю</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">7.4.12. Збереження автентифікації після перезавантаження не входить до базового варіанта</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gas">7.4.13. Захист у клієнтській частині не захищає кінцеву точку GAS</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">7.5. Постановка задачі</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">7.6. Виконання</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cp6">7.6.1. Крок 1. Зафіксуйте початковий стан CP6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">7.6.2. Крок 2. Створіть окремий модуль автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">7.6.3. Крок 3. Додайте заздалегідь визначеного тестового користувача</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authprovider">7.6.4. Крок 4. Реалізуйте <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#useauth">7.6.5. Крок 5. Додайте <code class="docutils literal notranslate"><span class="pre">useAuth()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">7.6.6. Крок 6. Розмістіть <code class="docutils literal notranslate"><span class="pre">AuthProvider</span></code> у дереві застосунку</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loginpage">7.6.7. Крок 7. Створіть <code class="docutils literal notranslate"><span class="pre">LoginPage</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">7.6.8. Крок 8. Обробіть неправильні облікові дані як локальний стан інтерфейсу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#requireauth">7.6.9. Крок 9. Створіть <code class="docutils literal notranslate"><span class="pre">RequireAuth</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#control">7.6.10. Крок 10. Додайте захищений <code class="docutils literal notranslate"><span class="pre">/control</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">7.6.11. Крок 11. Перенесіть інтерфейс керування, а не логіку предметної області</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">7.6.12. Крок 12. Зробіть «Зберегти поточний сигнал» захищеною наявною дією</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">7.6.13. Крок 13. Реалізуйте повернення до початково запитаного маршруту після входу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">7.6.14. Крок 14. Зробіть навігацію залежною від стану автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">7.6.15. Крок 15. Реалізуйте сценарій виходу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">7.6.16. Крок 16. Перевірте семантику перезавантаження</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">7.6.17. Крок 17. Перевірте межу безпеки окремо від інтерфейсу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cp1cp6">7.6.18. Крок 18. Проведіть регресійну перевірку CP1–CP6</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">7.7. Контрольні точки виконання</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a">7.7.1. Контрольна точка A — володіння станом автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b">7.7.2. Контрольна точка B — захист від прямого переходу до маршруту</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c">7.7.3. Контрольна точка C — умовна навігація</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d">7.7.4. Контрольна точка D — захищена наявна дія запису</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#e">7.7.5. Контрольна точка E — вихід і перезавантаження</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">7.8. Самоперевірка</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">7.9. Критерії приймання</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">7.9.1. Модель автентифікації</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">7.9.2. Маршрутизація</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">7.9.3. Інтерфейс доступу</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">7.9.4. Межі стану</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">7.9.5. Розуміння меж безпеки</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">7.9.6. Регресійна перевірка</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">7.10. Додаткове завдання</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">7.11. Поза основним обсягом ЛР7</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">7.12. Результат</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Автор Author name not set
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

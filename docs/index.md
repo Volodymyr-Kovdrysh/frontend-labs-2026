@@ -11,4 +11,5 @@ labs/lab04/index
 labs/lab05/index
 labs/lab06/index
 labs/lab07/index
+assessment/index
 ```
